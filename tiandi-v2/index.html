@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#efe2c6">
+  <title>观天地 · 缘起 · 天地 v2</title>
+  <meta name="description" content="以天地为本，以万物为叶。一棵由天地长出的树：点一片叶，看它的生路从根亮起；起风，每一片叶子的背面都是天地。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23efe2c6'/%3E%3Cpath d='M50 84V38M50 58c-16-20-28-17-33-8 10 15 22 18 33 8M50 48c12-23 26-24 33-15-8 16-22 22-33 15' fill='none' stroke='%23526547' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="dawn-bg" aria-hidden="true"></div>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <div id="app">
+    <header class="topbar">
+      <button id="brand" class="brand" type="button" aria-label="观天地">
+        <span class="brand-name">观天地</span>
+        <span class="brand-seal" aria-hidden="true">本</span>
+        <span class="brand-ver">v2</span>
+      </button>
+      <div class="topbar-actions">
+        <button id="atlasBtn" class="text-btn" type="button">万叶</button>
+        <button id="windBtn" class="text-btn" type="button" aria-pressed="false">起风</button>
+        <button id="yearBtn" class="text-btn" type="button">一岁</button>
+        <button id="soundBtn" class="text-btn" type="button" aria-pressed="true">声 · 开</button>
+      </div>
+    </header>
+
+    <main id="stage" class="stage">
+      <h1 class="sr-only">观天地 · 缘起 · 天地 v2 · 以天地为本，以万物为叶</h1>
+      <div id="scene" class="scene" aria-hidden="true"></div>
+      <p class="motto motto-left" aria-hidden="true">以天地为本</p>
+      <p class="motto motto-right" aria-hidden="true">以万物为叶</p>
+      <p id="caption" class="stage-caption" aria-live="polite"></p>
+    </main>
+
+    <footer id="dock" class="dock">
+      <div id="dockInner" class="dock-inner"></div>
+      <p id="srStatus" class="sr-only" aria-live="polite"></p>
+    </footer>
+  </div>
+
+  <section id="intro" class="veil intro is-open" role="dialog" aria-modal="true" aria-labelledby="introTitle" aria-describedby="introDesc">
+    <div class="veil-inner intro-inner">
+      <p class="intro-kicker">缘起 · 天地 v2</p>
+      <h2 id="introTitle" class="intro-title">天地</h2>
+      <div class="intro-art" aria-hidden="true">
+        <span class="intro-orb"></span>
+        <span class="intro-one">一</span>
+        <span class="intro-ground"></span>
+      </div>
+      <p class="intro-motto">以天地为本，以万物为叶。</p>
+      <p class="intro-copy" id="introDesc">天光落下，地气升起。<br>天地相合，万物生。</p>
+      <button id="startBtn" class="enter-btn" type="button">看它生</button>
+      <p class="intro-foot">三十六片叶 · 点一片叶，看它从何而生 · 起风，翻过每一片叶</p>
+    </div>
+  </section>
+
+  <dialog id="atlas" class="atlas" aria-labelledby="atlasTitle">
+    <div class="atlas-inner">
+      <header class="atlas-head">
+        <div>
+          <p class="atlas-kicker">万叶名录</p>
+          <h2 id="atlasTitle">三十六片叶</h2>
+        </div>
+        <button id="atlasClose" class="atlas-close" type="button" aria-label="合上万叶名录">×</button>
+      </header>
+      <div id="atlasGroups" class="atlas-groups"></div>
+      <p class="atlas-foot">每一片叶，都是天地长成的样子。</p>
+    </div>
+  </dialog>
+
+  <script src="vendor/phaser.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

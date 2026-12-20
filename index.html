@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3e7d3">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23f3e7d3'/%3E%3Ccircle cx='50' cy='50' r='27' fill='%23a66a3f'/%3E%3C/svg%3E">
-  <title>缘起 · 四则互动小品</title>
-  <meta name="description" content="缘起系列：照见一粒米、照见一张桌、观天地。前两件按住慢慢照见；桌 v2 点开因缘，顺着条件往后看；天地 v1 点任一物，让整个天地向它聚拢，再看万物成一。">
+  <title>缘起 · 五则互动小品</title>
+  <meta name="description" content="缘起系列：照见一粒米、照见一张桌、观天地。前两件按住慢慢照见；桌 v2 点开因缘，顺着条件往后看；天地 v1 点任一物，让整个天地向它聚拢；天地 v2 以天地为本，以万物为叶。">
   <style>
     :root {
       --ink: #3b2a1f;
@@ -43,7 +43,7 @@
     .hub {
       position: relative;
       z-index: 1;
-      width: min(1280px, 100%);
+      width: min(1500px, 100%);
       margin: 0 auto;
       padding: clamp(22px, 4.5vh, 44px) clamp(18px, 4vw, 40px) 26px;
     }
@@ -73,8 +73,8 @@
     }
     .versions {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: clamp(14px, 1.8vw, 24px);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: clamp(12px, 1.35vw, 20px);
     }
     .version {
       --accent: #b07d3c;
@@ -93,6 +93,7 @@
     .version.table-v2 { --accent: #8f6a3f; }
     .version.tiandi { --accent: #b4915e; }
     .version.tiandi .thumb { background: #0c141d; }
+    .version.tiandi-v2 { --accent: #978054; }
     .version:hover,
     .version:focus-visible {
       transform: translateY(-5px);
@@ -130,7 +131,7 @@
     .name h2 {
       margin: 0 0 5px;
       font-family: var(--kai);
-      font-size: clamp(21px, 1.62vw, 26px);
+      font-size: clamp(20px, 1.5vw, 25px);
       font-weight: 400;
       line-height: 1.15;
       letter-spacing: .1em;
@@ -174,15 +175,18 @@
       letter-spacing: .12em;
       color: var(--ink-faint);
     }
-    @media (max-width: 1120px) {
-      .versions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 1520px) {
+      .versions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     @media (max-width: 780px) {
       .hub { padding-top: 30px; }
       h1 { max-width: 12em; }
       .body { column-gap: 10px; padding-left: 2px; padding-right: 2px; }
     }
-    @media (max-width: 640px) {
+    @media (max-width: 900px) {
+      .versions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
       .versions { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -192,11 +196,11 @@
 </head>
 <body>
   <main class="hub">
-    <p class="kicker">缘 起 · 四 则</p>
+    <p class="kicker">缘 起 · 五 则</p>
     <h1>看一件寻常之物，<br>看见一整片天地。</h1>
-    <p class="lede">四件可以「照见」的小品。不收集，不解谜；只是把目光停下来——看一粒米、一张桌子如何由因缘聚成；再换任一物做中心，看整个天地向它聚拢，万物彼此相在。</p>
+    <p class="lede">五件可以「照见」的小品。不收集，不解谜；只是把目光停下来——看一粒米、一张桌子如何由因缘聚成；看任一物怎样含藏整个天地；也看天地怎样长成一棵树，万物都是它的叶。</p>
 
-    <section class="versions" aria-label="四个版本">
+    <section class="versions" aria-label="五个版本">
       <a class="version rice" href="rice-v1/">
         <img class="thumb" src="rice-v1/screenshots/rice-conditions.jpg" alt="照见一粒米：米与它的六个缘">
         <div class="body">
@@ -248,10 +252,23 @@
           <span class="go" aria-hidden="true">进入 →</span>
         </div>
       </a>
+
+      <a class="version tiandi tiandi-v2" href="tiandi-v2/">
+        <img class="thumb" src="tiandi-v2/screenshots/overview.jpg" alt="观天地 v2：一棵由天地长成的树，万物都是它的叶">
+        <div class="body">
+          <span class="num">05</span>
+          <div class="name">
+            <h2>观天地</h2>
+            <span class="version-tag">缘起 · 天地 v2</span>
+            <span class="meta">以天地为本 · 以万物为叶</span>
+          </div>
+          <span class="go" aria-hidden="true">进入 →</span>
+        </div>
+      </a>
     </section>
 
     <p class="foot">
-      <span>米粒 · 桌 v1：按住，慢慢照见　｜　桌 v2：点击，顺着条件往后看　｜　天地 v1：点任一物，万物向它聚拢</span>
+      <span>米粒 · 桌 v1：按住照见　｜　桌 v2：顺着条件看　｜　天地 v1：任一物皆中心　｜　天地 v2：万物皆从天地生</span>
       <span>建议打开声音 · 手机竖屏可玩</span>
     </p>
   </main>
