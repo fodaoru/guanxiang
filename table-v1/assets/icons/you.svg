@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="eyeWhite" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffbf0"/>
+      <stop offset="1" stop-color="#f2e5d0"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="100" cy="174" rx="56" ry="6" fill="#5d4029" opacity=".1"/>
+
+  <!-- 眼白 -->
+  <path d="M17 101 C50 63 135 55 184 96 C141 140 58 145 17 101 Z" fill="url(#eyeWhite)" stroke="#4a3221" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- 虹膜：一圈一圈年轮 -->
+  <circle cx="100" cy="101" r="35" fill="#cf9a64" stroke="#4a3221" stroke-width="2.5"/>
+  <g fill="none" stroke="#a26b3f" stroke-linecap="round" opacity=".7">
+    <circle cx="100" cy="101" r="29" stroke-width="1.7"/>
+    <circle cx="100" cy="101" r="23" stroke-width="1.6"/>
+    <circle cx="100" cy="101" r="17" stroke-width="1.5"/>
+    <circle cx="100" cy="101" r="11" stroke-width="1.4"/>
+  </g>
+  <circle cx="100" cy="101" r="6.8" fill="#3d2a1c"/>
+  <path d="M80 84 C86 74 99 68 113 71" stroke="#fff4d8" stroke-width="3.2" fill="none" opacity=".85" stroke-linecap="round"/>
+  <circle cx="111" cy="111" r="2.2" fill="#fff4d8" opacity=".75"/>
+
+  <!-- 上眼睑的厚度 -->
+  <path d="M17 101 C50 63 135 55 184 96" stroke="#4a3221" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M27 96 C57 68 128 61 172 92" stroke="#d9a66a" stroke-width="1.5" fill="none" opacity=".45" stroke-linecap="round"/>
+
+  <!-- 下眼睑与细纹 -->
+  <path d="M46 118 C70 135 121 139 154 116" stroke="#b98352" stroke-width="1.8" fill="none" opacity=".55" stroke-linecap="round"/>
+  <path d="M65 144 C73 148 83 150 92 151 M110 151 C119 150 128 147 136 143" stroke="#4a3221" stroke-width="1.8" fill="none" opacity=".45" stroke-linecap="round"/>
+
+  <path d="M34 80 C41 71 50 66 60 63" stroke="#c48f5a" stroke-width="2" fill="none" opacity=".5" stroke-linecap="round"/>
+  <path d="M144 61 C155 65 165 71 173 79" stroke="#c48f5a" stroke-width="2" fill="none" opacity=".5" stroke-linecap="round"/>
+</svg>

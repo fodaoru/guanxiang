@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f1e8d5">
+  <title>照见一粒米</title>
+  <meta name="description" content="一颗米粒里的整个宇宙。按住它，慢慢照见万事万物相互缘起。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23f3ebda'/%3E%3Cpath d='M50 12C70 30 78 52 72 72 67 88 58 92 50 92 42 92 33 88 28 72 22 52 30 30 50 12Z' fill='%23d8b47e' stroke='%232b2720' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 宣纸的颗粒 -->
+  <div class="paper-grain" aria-hidden="true"></div>
+  <!-- 光里的微尘 -->
+  <canvas id="dust" aria-hidden="true"></canvas>
+
+  <div id="app">
+    <header class="topbar">
+      <button id="brand" class="brand" type="button" aria-label="回到米">
+        <span class="brand-name">照见一粒米</span>
+        <span class="brand-seal" aria-hidden="true">缘</span>
+      </button>
+      <div class="topbar-actions">
+        <button id="webBtn" class="text-btn" type="button" hidden>因缘网</button>
+        <button id="soundBtn" class="text-btn" type="button" aria-pressed="true">声 · 开</button>
+      </div>
+    </header>
+
+    <main id="stage" class="stage">
+      <h1 class="sr-only">照见一粒米</h1>
+
+      <!-- 因缘的游丝 -->
+      <svg id="threads" class="threads" aria-hidden="true"></svg>
+
+      <!-- 当前被照见的那一个 -->
+      <div id="center" class="center">
+        <div class="halo" aria-hidden="true"></div>
+        <button id="look" class="look" type="button" aria-label="按住，照见">
+          <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring-track" cx="60" cy="60" r="55" pathLength="100"></circle>
+            <circle id="ringFill" class="ring-fill" cx="60" cy="60" r="55" pathLength="100"></circle>
+          </svg>
+          <span id="centerArt" class="center-art"></span>
+        </button>
+        <div class="center-name" id="centerName">米</div>
+      </div>
+
+      <!-- 它的缘 -->
+      <div id="orbit" class="orbit" role="group" aria-label="和它互为缘的事物"></div>
+    </main>
+
+    <footer class="footer">
+      <p id="hint" class="hint" aria-live="polite">按住 · 慢慢照见</p>
+      <div id="caption" class="caption" aria-live="polite">
+        <p id="line" class="line"></p>
+        <p id="insight" class="insight"></p>
+      </div>
+      <nav id="roster" class="roster" aria-label="因缘谱"></nav>
+    </footer>
+  </div>
+
+  <!-- 开场 -->
+  <section id="intro" class="veil intro is-open" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <div class="veil-inner intro-inner">
+      <p class="intro-kicker">一粒米里，有什么？</p>
+      <div class="intro-title-row">
+        <h2 id="introTitle" class="intro-title">照见一粒米</h2>
+        <span class="title-seal" aria-hidden="true">照</span>
+      </div>
+      <div id="introArt" class="intro-art" aria-hidden="true"></div>
+      <p class="intro-copy">按住它，慢慢看。<br>看它从哪里来，又经过谁的手。</p>
+      <button id="startBtn" class="enter-btn" type="button"><span>照 见</span></button>
+      <p class="intro-foot">约五分钟 · 建议打开声音</p>
+    </div>
+  </section>
+
+  <!-- 一即一切 -->
+  <section id="finale" class="veil finale" role="dialog" aria-modal="true" aria-labelledby="finaleTitle" aria-hidden="true">
+    <div class="veil-inner finale-inner">
+      <p class="eyebrow">照 见</p>
+      <div id="finaleArt" class="finale-art" aria-hidden="true"></div>
+      <h2 id="finaleTitle" class="finale-title">一即一切，一切即一</h2>
+      <p class="finale-copy">一粒米里，有云、有雨、有阳光、有土地，<br>有一双农人的手，也有正在看它的你。</p>
+      <p class="finale-echo">少一样，这一粒米就不在。</p>
+      <div class="finale-actions">
+        <button id="stayBtn" class="text-link" type="button">再回到米里</button>
+        <span class="dot-sep" aria-hidden="true">·</span>
+        <button id="restartBtn" class="text-link" type="button">从头照见</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="data.js"></script>
+  <script src="art.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

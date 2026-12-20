@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2e5cf">
+  <title>照见一张桌 · 缘起 · 桌 v2</title>
+  <meta name="description" content="一张空桌，靠什么才在这里？点一个缘，顺着它依赖的条件一直看下去。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23f2e5cf'/%3E%3Ccircle cx='50' cy='50' r='28' fill='%23cf9b64' stroke='%234a3221' stroke-width='4'/%3E%3Ccircle cx='50' cy='50' r='8' fill='%23f2e5cf'/%3E%3Cpath d='M50 22V6M50 78v16M22 50H6M78 50h16' stroke='%234a3221' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <div id="app">
+    <header class="topbar">
+      <button id="brand" class="brand" type="button" aria-label="回到桌">
+        <span class="brand-name">照见一张桌</span>
+        <span class="brand-seal" aria-hidden="true">桌</span>
+        <span class="brand-ver">v2</span>
+      </button>
+      <div class="topbar-actions">
+        <div class="zoomers" role="group" aria-label="缩放因缘图">
+          <button id="zoomOutBtn" class="icon-btn" type="button" aria-label="缩小">−</button>
+          <button id="zoomInBtn" class="icon-btn" type="button" aria-label="放大">＋</button>
+        </div>
+        <button id="homeBtn" class="text-btn" type="button" hidden>回桌</button>
+        <button id="soundBtn" class="text-btn" type="button" aria-pressed="true">声 · 开</button>
+      </div>
+    </header>
+
+    <main id="stage" class="stage">
+      <h1 class="sr-only">照见一张桌 · 缘起 · 桌 v2</h1>
+
+      <!-- Phaser：因缘条件网 -->
+      <div id="scene" class="scene" aria-hidden="true"></div>
+
+      <p id="stageHint" class="stage-hint">点一个圆点 · 展开它依赖的条件</p>
+    </main>
+
+    <footer class="dock">
+      <div class="dock-inner">
+        <p id="srStatus" class="sr-only" aria-live="polite"></p>
+        <div class="dock-row dock-row--trail">
+          <span class="dock-kicker">来路</span>
+          <nav id="trail" class="trail" aria-label="来路"></nav>
+        </div>
+        <div class="dock-row dock-row--deps">
+          <span id="depLabel" class="dock-dep-label"></span>
+          <div id="depChips" class="chips"></div>
+        </div>
+        <p id="alsoLine" class="also-line" hidden></p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 开场 -->
+  <section id="intro" class="veil intro is-open" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <div class="veil-inner intro-inner">
+      <p class="intro-kicker">缘起 · 桌 v2</p>
+      <h2 id="introTitle" class="intro-title">照见一张桌</h2>
+      <div class="intro-art" aria-hidden="true"><img src="assets/table.svg" alt=""></div>
+      <p class="intro-copy">不往桌上看。<br>往桌后看——<br>看它靠什么，才在这里。</p>
+      <button id="startBtn" class="enter-btn" type="button">从桌开始</button>
+      <p class="intro-foot">点一个缘，它会展开 · 再点，继续往后追</p>
+    </div>
+  </section>
+
+  <script src="vendor/phaser.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="dropFill" x1=".2" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#c5e4dc"/>
+      <stop offset=".5" stop-color="#8fc2b8"/>
+      <stop offset="1" stop-color="#65998f"/>
+    </linearGradient>
+    <clipPath id="dropClip">
+      <path d="M100 24 C83 53 58 86 58 118 C58 148 77 170 100 170 C123 170 142 148 142 118 C142 86 117 53 100 24 Z"/>
+    </clipPath>
+  </defs>
+
+  <ellipse cx="100" cy="183" rx="50" ry="6" fill="#4d7d75" opacity=".14"/>
+
+  <!-- 水面涟漪 -->
+  <ellipse cx="100" cy="181" rx="48" ry="8" fill="none" stroke="#6e9c92" stroke-width="2" opacity=".55"/>
+  <ellipse cx="100" cy="181" rx="30" ry="5" fill="none" stroke="#6e9c92" stroke-width="1.6" opacity=".42"/>
+  <path d="M26 184 C42 179 54 188 67 184" stroke="#6e9c92" stroke-width="1.8" fill="none" opacity=".4" stroke-linecap="round"/>
+  <path d="M133 184 C146 180 158 187 175 182" stroke="#6e9c92" stroke-width="1.8" fill="none" opacity=".4" stroke-linecap="round"/>
+
+  <!-- 大水滴 -->
+  <path d="M100 24 C83 53 58 86 58 118 C58 148 77 170 100 170 C123 170 142 148 142 118 C142 86 117 53 100 24 Z" fill="url(#dropFill)" stroke="#335c54" stroke-width="2.8" stroke-linejoin="round"/>
+  <g clip-path="url(#dropClip)">
+    <path d="M139 120 C139 145 123 165 101 171 C125 176 147 155 148 123 C148 108 144 92 135 77 Z" fill="#4f8279" opacity=".38"/>
+    <path d="M68 111 C72 94 82 77 93 61" stroke="#e5f4ee" stroke-width="3.6" fill="none" opacity=".75" stroke-linecap="round"/>
+    <path d="M78 129 C79 141 85 151 94 158" stroke="#e5f4ee" stroke-width="2" fill="none" opacity=".55" stroke-linecap="round"/>
+    <circle cx="91" cy="143" r="2.4" fill="#e5f4ee" opacity=".55"/>
+  </g>
+
+  <!-- 小水珠 -->
+  <path d="M158 71 C154 78 149 84 149 91 C149 97 153 102 159 102 C165 102 169 97 169 91 C169 84 163 77 158 71 Z" fill="#a9d3ca" stroke="#335c54" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M155 89 C156 93 158 96 161 98" stroke="#effaf5" stroke-width="1.6" fill="none" opacity=".7" stroke-linecap="round"/>
+  <path d="M172 108 C169 113 166 117 166 121 C166 125 169 128 172 128 C176 128 178 125 178 121 C178 117 175 112 172 108 Z" fill="#a9d3ca" stroke="#335c54" stroke-width="1.8" stroke-linejoin="round"/>
+</svg>

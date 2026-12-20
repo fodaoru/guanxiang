@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <clipPath id="cloudClip">
+      <path d="M43 122 C25 122 17 103 29 89 C24 68 45 55 62 64 C70 39 100 34 116 54 C134 40 160 50 160 71 C180 69 190 90 178 104 C186 118 172 131 157 127 C147 139 123 137 113 127 C99 137 73 135 63 123 C55 127 47 125 43 122 Z"/>
+    </clipPath>
+  </defs>
+
+  <ellipse cx="100" cy="158" rx="62" ry="6" fill="#6c6b58" opacity=".09"/>
+
+  <path d="M43 122 C25 122 17 103 29 89 C24 68 45 55 62 64 C70 39 100 34 116 54 C134 40 160 50 160 71 C180 69 190 90 178 104 C186 118 172 131 157 127 C147 139 123 137 113 127 C99 137 73 135 63 123 C55 127 47 125 43 122 Z" fill="#f8f3e6" stroke="#405b56" stroke-width="2.8" stroke-linejoin="round"/>
+  <g clip-path="url(#cloudClip)">
+    <path d="M22 121 C45 112 67 121 89 115 C115 108 139 116 184 105 L184 145 L22 145 Z" fill="#c4d4ca" opacity=".75"/>
+    <path d="M40 88 C55 83 76 85 92 92 C72 91 57 98 44 101 Z" fill="#ffffff" opacity=".75"/>
+    <path d="M94 62 C108 54 126 58 136 69 C122 65 108 68 98 76 Z" fill="#ffffff" opacity=".7"/>
+  </g>
+
+  <path d="M83 94 C93 82 112 83 123 93 C132 101 127 114 116 112 C108 110 108 100 117 99" stroke="#7c9a95" stroke-width="2.2" fill="none" opacity=".65" stroke-linecap="round"/>
+  <path d="M52 144 C62 150 56 158 66 165 M78 148 C84 153 80 159 88 164" stroke="#87a29d" stroke-width="2" fill="none" opacity=".5" stroke-linecap="round"/>
+  <circle cx="94" cy="118" r="2" fill="#86a39d" opacity=".4"/>
+  <circle cx="135" cy="98" r="2.3" fill="#86a39d" opacity=".35"/>
+</svg>

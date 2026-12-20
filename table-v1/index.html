@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3e5ce">
+  <title>照见一张桌 · 缘起 · 桌 v1</title>
+  <meta name="description" content="一张空桌，因何而来？按住桌面，慢慢照见一张桌子的缘起。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23f3e5ce'/%3E%3Cpath d='M22 38 L78 38 L88 66 L12 66 Z' fill='%23cf9b64' stroke='%234a3221' stroke-width='4'/%3E%3Cpath d='M22 66 L22 82 M78 66 L78 82' stroke='%234a3221' stroke-width='6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <div id="app">
+    <header class="topbar">
+      <button id="brand" class="brand" type="button" aria-label="回到桌">
+        <span class="brand-name">照见一张桌</span>
+        <span class="brand-seal" aria-hidden="true">桌</span>
+      </button>
+      <div class="topbar-actions">
+        <button id="webBtn" class="text-btn" type="button" hidden>因缘网</button>
+        <button id="soundBtn" class="text-btn" type="button" aria-pressed="true">声 · 开</button>
+      </div>
+    </header>
+
+    <main id="stage" class="stage">
+      <h1 class="sr-only">照见一张桌</h1>
+
+      <!-- Phaser：暖木色的 2D 场景 -->
+      <div id="scene" class="scene" aria-hidden="true"></div>
+
+      <!-- 透明的可访问按钮层：文字在 DOM 里，木牌与图在 Phaser 里 -->
+      <div id="tokens" class="tokens"></div>
+
+      <div class="center-ui">
+        <button id="look" class="look" type="button" aria-label="按住，慢慢照见这张桌子的缘">
+          <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring-track" cx="60" cy="60" r="55" pathLength="100"></circle>
+            <circle id="ringFill" class="ring-fill" cx="60" cy="60" r="55" pathLength="100"></circle>
+          </svg>
+        </button>
+        <div id="centerName" class="center-name">桌</div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p id="hint" class="hint" aria-live="polite">按住 · 慢慢照见</p>
+      <div id="caption" class="caption" aria-live="polite">
+        <p id="line" class="line"></p>
+        <p id="insight" class="insight"></p>
+      </div>
+      <nav id="roster" class="roster" aria-label="因缘谱"></nav>
+    </footer>
+  </div>
+
+  <!-- 开场 -->
+  <section id="intro" class="veil intro is-open" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <div class="veil-inner intro-inner">
+      <p class="intro-kicker">一张空桌，因何而来？</p>
+      <div class="intro-title-row">
+        <h2 id="introTitle" class="intro-title">照见一张桌</h2>
+        <span class="title-seal" aria-hidden="true">照</span>
+      </div>
+      <div class="intro-art" aria-hidden="true"><img src="assets/icons/table.svg" alt=""></div>
+      <p class="intro-copy">桌上什么也没有。<br>可它从来不是，独自在这里。</p>
+      <button id="startBtn" class="enter-btn" type="button"><span>照 见</span></button>
+      <p class="intro-foot">缘起 · 桌 v1　·　约五分钟　·　建议打开声音</p>
+    </div>
+  </section>
+
+  <!-- 一即一切 -->
+  <section id="finale" class="veil finale" role="dialog" aria-modal="true" aria-labelledby="finaleTitle" aria-hidden="true">
+    <div class="veil-inner finale-inner">
+      <p class="eyebrow">照 见</p>
+      <div id="finaleArt" class="finale-art" aria-hidden="true"></div>
+      <h2 id="finaleTitle" class="finale-title">一即一切，一切即一</h2>
+      <p class="finale-copy">桌上空无一物。可这张空桌里，<br>有山、有雨、有树、有手、有家，也有你。</p>
+      <p class="finale-echo">少哪一样，这张桌子都不在。</p>
+      <div class="finale-actions">
+        <button id="stayBtn" class="text-link" type="button">再回到桌边</button>
+        <span class="dot-sep" aria-hidden="true">·</span>
+        <button id="restartBtn" class="text-link" type="button">从头照见</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="vendor/phaser.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

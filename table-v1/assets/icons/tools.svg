@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dbe4de"/>
+      <stop offset=".6" stop-color="#b8c6c0"/>
+      <stop offset="1" stop-color="#8fa49c"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="100" cy="175" rx="66" ry="6.5" fill="#5d4029" opacity=".13"/>
+
+  <!-- 锯 -->
+  <g transform="rotate(-4 100 100)">
+    <path d="M65 118 L150 43 L164 56 L80 140 Z" fill="url(#steel)" stroke="#3e554e" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M75 128 L160 49" stroke="#f3f7f2" stroke-width="1.4" opacity=".55" stroke-linecap="round"/>
+    <g stroke="#3e554e" stroke-width="1.8" opacity=".85">
+      <line x1="83" y1="138" x2="89" y2="133"/><line x1="90" y1="131" x2="96" y2="126"/>
+      <line x1="97" y1="124" x2="103" y2="119"/><line x1="104" y1="117" x2="110" y2="112"/>
+      <line x1="111" y1="110" x2="117" y2="105"/><line x1="118" y1="103" x2="124" y2="98"/>
+      <line x1="125" y1="96" x2="131" y2="91"/><line x1="132" y1="89" x2="138" y2="84"/>
+      <line x1="139" y1="82" x2="145" y2="77"/><line x1="146" y1="75" x2="152" y2="70"/>
+      <line x1="153" y1="68" x2="159" y2="63"/>
+    </g>
+    <path d="M42 115 C52 106 69 111 76 124 L85 146 C80 160 64 166 51 159 C38 151 32 128 42 115 Z" fill="#b17b4d" stroke="#4a3221" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M51 124 C56 119 65 123 65 131 C65 139 57 144 51 138 C47 133 48 128 51 124 Z" fill="#5a3c27"/>
+    <circle cx="49" cy="147" r="2.2" fill="#e5b785" opacity=".8"/>
+  </g>
+
+  <!-- 刨子 -->
+  <path d="M96 142 L178 142 L178 151 L96 151 Z" fill="#7d5435" stroke="#4a3221" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M104 142 L116 121 C123 111 147 110 158 123 L171 142 Z" fill="#aa7648" stroke="#4a3221" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M138 114 L151 142 L141 142 L129 119 Z" fill="url(#steel)" stroke="#3e554e" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="116" cy="119" r="8" fill="#d3a06b" stroke="#4a3221" stroke-width="2.4"/>
+  <circle cx="117" cy="119" r="3.2" fill="#8a5b39" opacity=".6"/>
+  <path d="M155 120 C152 107 163 99 170 107 C175 113 170 121 164 118" fill="none" stroke="#c18a56" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M155 120 C152 107 163 99 170 107 C175 113 170 121 164 118" fill="none" stroke="#4a3221" stroke-width="1.5" stroke-linecap="round" opacity=".55"/>
+  <path d="M104 146 L170 146" stroke="#c18a56" stroke-width="1.4" opacity=".45" stroke-linecap="round"/>
+
+  <!-- 刨花 -->
+  <path d="M108 108 C100 98 112 88 120 94 C127 99 118 108 113 102 C110 96 122 92 131 98" stroke="#f2d7ad" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+  <path d="M24 88 C31 79 43 83 42 92 C41 99 33 100 31 94" stroke="#f2d7ad" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".85"/>
+  <circle cx="58" cy="88" r="2" fill="#dca86d" opacity=".6"/>
+  <circle cx="176" cy="104" r="2" fill="#7ea99c" opacity=".45"/>
+</svg>
