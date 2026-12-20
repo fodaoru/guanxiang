@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3e7d3">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23f3e7d3'/%3E%3Ccircle cx='50' cy='50' r='27' fill='%23a66a3f'/%3E%3C/svg%3E">
-  <title>缘起 · 五则互动小品</title>
-  <meta name="description" content="缘起系列：照见一粒米、照见一张桌、观天地。前两件按住慢慢照见；桌 v2 点开因缘，顺着条件往后看；天地 v1 点任一物，让整个天地向它聚拢；天地 v2 以天地为本，以万物为叶。">
+  <title>缘起 · 六则互动小品</title>
+  <meta name="description" content="缘起系列：照见一粒米、照见一张桌、观天地。前两件按住慢慢照见；桌 v2 点开因缘，顺着条件往后看；天地 v1 点任一物，让整个天地向它聚拢；天地 v2 以天地为本，以万物为叶；天地 v3 不画天地，只留一口空着的风箱，一息一物，聚散同灭。">
   <style>
     :root {
       --ink: #3b2a1f;
@@ -73,7 +73,7 @@
     }
     .versions {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: clamp(12px, 1.35vw, 20px);
     }
     .version {
@@ -94,6 +94,8 @@
     .version.tiandi { --accent: #b4915e; }
     .version.tiandi .thumb { background: #0c141d; }
     .version.tiandi-v2 { --accent: #978054; }
+    .version.tiandi-v3 { --accent: #8e8465; }
+    .version.tiandi-v3 .thumb { background: #071210; }
     .version:hover,
     .version:focus-visible {
       transform: translateY(-5px);
@@ -175,9 +177,6 @@
       letter-spacing: .12em;
       color: var(--ink-faint);
     }
-    @media (max-width: 1520px) {
-      .versions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
     @media (max-width: 780px) {
       .hub { padding-top: 30px; }
       h1 { max-width: 12em; }
@@ -196,11 +195,11 @@
 </head>
 <body>
   <main class="hub">
-    <p class="kicker">缘 起 · 五 则</p>
+    <p class="kicker">缘 起 · 六 则</p>
     <h1>看一件寻常之物，<br>看见一整片天地。</h1>
-    <p class="lede">五件可以「照见」的小品。不收集，不解谜；只是把目光停下来——看一粒米、一张桌子如何由因缘聚成；看任一物怎样含藏整个天地；也看天地怎样长成一棵树，万物都是它的叶。</p>
+    <p class="lede">六件可以「照见」的小品。不收集，不解谜；只是把目光停下来——看一粒米、一张桌子如何由因缘聚成；看任一物怎样含藏整个天地；看天地怎样长成一棵树；再看一物怎样从虚处聚起、聚而散、散又成物。</p>
 
-    <section class="versions" aria-label="五个版本">
+    <section class="versions" aria-label="六个版本">
       <a class="version rice" href="rice-v1/">
         <img class="thumb" src="rice-v1/screenshots/rice-conditions.jpg" alt="照见一粒米：米与它的六个缘">
         <div class="body">
@@ -265,10 +264,23 @@
           <span class="go" aria-hidden="true">进入 →</span>
         </div>
       </a>
+
+      <a class="version tiandi tiandi-v3" href="tiandi-v3/">
+        <img class="thumb" src="tiandi-v3/screenshots/overview.jpg" alt="观天地 v3：深墨的空场中，日、雨、土、春的尘聚成一朵花">
+        <div class="body">
+          <span class="num">06</span>
+          <div class="name">
+            <h2>观天地</h2>
+            <span class="version-tag">缘起 · 天地 v3</span>
+            <span class="meta">一息一物 · 聚散同灭 · 橐龠</span>
+          </div>
+          <span class="go" aria-hidden="true">进入 →</span>
+        </div>
+      </a>
     </section>
 
     <p class="foot">
-      <span>米粒 · 桌 v1：按住照见　｜　桌 v2：顺着条件看　｜　天地 v1：任一物皆中心　｜　天地 v2：万物皆从天地生</span>
+      <span>米粒 · 桌 v1：按住照见　｜　桌 v2：顺着条件看　｜　天地 v1：任一物皆中心　｜　天地 v2：万物皆从天地生　｜　天地 v3：一息一物，聚散同灭</span>
       <span>建议打开声音 · 手机竖屏可玩</span>
     </p>
   </main>
