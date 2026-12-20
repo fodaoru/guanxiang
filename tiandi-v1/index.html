@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c141d">
+  <title>观天地 · 缘起 · 天地 v1</title>
+  <meta name="description" content="天地万物，彼此相在。点任一物，让整个天地向它聚拢；再点，换一个中心。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230c141d'/%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%23e2bd82' stroke-width='3'/%3E%3Cpath d='M28 50h44' stroke='%23f1dfbc' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="night-sky" aria-hidden="true"></div>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <div id="app">
+    <header class="topbar">
+      <button id="brand" class="brand" type="button" aria-label="回万象">
+        <span class="brand-name">观天地</span>
+        <span class="brand-seal" aria-hidden="true">一</span>
+        <span class="brand-ver">v1</span>
+      </button>
+      <div class="topbar-actions">
+        <button id="indexBtn" class="text-btn" type="button">万物</button>
+        <button id="unityBtn" class="text-btn" type="button">归一</button>
+        <button id="homeBtn" class="text-btn" type="button" hidden>回万象</button>
+        <button id="soundBtn" class="text-btn" type="button" aria-pressed="true">声 · 开</button>
+      </div>
+    </header>
+
+    <main id="stage" class="stage">
+      <h1 class="sr-only">观天地 · 缘起 · 天地 v1</h1>
+      <div id="scene" class="scene" aria-hidden="true"></div>
+      <p id="stageHint" class="stage-hint">点任一物 · 看天地如何向它聚拢</p>
+    </main>
+
+    <footer id="dock" class="dock">
+      <div id="dockInner" class="dock-inner"></div>
+      <p id="srStatus" class="sr-only" aria-live="polite"></p>
+    </footer>
+  </div>
+
+  <section id="intro" class="veil intro is-open" role="dialog" aria-modal="true" aria-labelledby="introTitle" aria-describedby="introDesc">
+    <div class="veil-inner intro-inner">
+      <p class="intro-kicker">缘起 · 天地 v1</p>
+      <h2 id="introTitle" class="intro-title">天地</h2>
+      <div class="intro-art" aria-hidden="true">
+        <span class="intro-orb"></span>
+        <span class="intro-one">一</span>
+      </div>
+      <p class="intro-copy" id="introDesc">不向远处找。<br>任一物里，都有整个天地。</p>
+      <button id="startBtn" class="enter-btn" type="button">入天地</button>
+      <p class="intro-foot">点任一物，万物向它聚拢 · 点「归一」，看万物成一</p>
+    </div>
+  </section>
+
+  <dialog id="atlas" class="atlas" aria-labelledby="atlasTitle">
+    <div class="atlas-inner">
+      <header class="atlas-head">
+        <div>
+          <p class="atlas-kicker">万物名录</p>
+          <h2 id="atlasTitle">二十四物</h2>
+        </div>
+        <button id="atlasClose" class="atlas-close" type="button" aria-label="合上名录">×</button>
+      </header>
+      <div id="atlasGroups" class="atlas-groups"></div>
+      <p class="atlas-foot">点任一物，让它做一次天地的中心。</p>
+    </div>
+  </dialog>
+
+  <script src="vendor/phaser.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
