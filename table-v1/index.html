@@ -1,94 +1,918 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-Hant">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f3e5ce">
-  <title>照见一张桌 · 缘起 · 桌 v1</title>
-  <meta name="description" content="一张空桌，因何而来？按住桌面，慢慢照见一张桌子的缘起。">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23f3e5ce'/%3E%3Cpath d='M22 38 L78 38 L88 66 L12 66 Z' fill='%23cf9b64' stroke='%234a3221' stroke-width='4'/%3E%3Cpath d='M22 66 L22 82 M78 66 L78 82' stroke='%234a3221' stroke-width='6'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#070605" />
+<title>緣起 · 一桌（再繪）</title>
+<meta name="description" content="一張桌子的緣起：先只是一組線，木、水、土、光、工、時聚攏，它才成桌；緣散，又回到線與塵。無有人、無有茶，只有桌子本身。" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23070605'/%3E%3Cpath d='M18 38h64M30 38v38M70 38v38' fill='none' stroke='%23c9a777' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#070605;
+    --paper:#e9e1cd;
+    --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","Noto Serif CJK SC",serif;
+  }
+  *{ box-sizing:border-box; }
+  html,body{
+    margin:0; padding:0; height:100%;
+    background:var(--ink);
+    overflow:hidden;
+    -webkit-tap-highlight-color:transparent;
+  }
+  body{
+    color:var(--paper);
+    font-family:var(--serif);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  .stage{ position:fixed; inset:0; overflow:hidden; }
+  canvas{ position:absolute; inset:0; display:block; width:100%; height:100%; }
+  .veil{
+    position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(ellipse 94% 90% at 50% 48%, rgba(0,0,0,0) 36%, rgba(0,0,0,.5) 76%, rgba(0,0,0,.88) 100%);
+  }
+  .grain{
+    position:absolute; inset:-40px; pointer-events:none;
+    opacity:.05; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .mark{
+    position:fixed;
+    top:clamp(20px,4.2vh,46px);
+    left:clamp(20px,4.2vw,60px);
+    pointer-events:none; user-select:none; line-height:1.2;
+  }
+  .mark .zh{
+    display:block;
+    font-size:clamp(14px,1.2vw,17px);
+    letter-spacing:.42em; padding-left:.42em;
+    color:rgba(233,225,205,.62);
+  }
+  .mark .zh i{
+    font-style:normal; font-size:.68em; letter-spacing:.1em;
+    color:rgba(233,225,205,.35); vertical-align:.18em;
+  }
+  .mark .en{
+    display:block; margin-top:.85em;
+    font-family:"Helvetica Neue",Arial,sans-serif;
+    font-size:clamp(8px,.62vw,9.5px);
+    letter-spacing:.3em;
+    color:rgba(233,225,205,.26);
+  }
+  .seal{
+    position:fixed;
+    top:clamp(20px,4.2vh,46px);
+    right:clamp(20px,4.2vw,60px);
+    width:clamp(28px,2.5vw,36px);
+    aspect-ratio:1;
+    display:grid; place-items:center;
+    border:1px solid rgba(179,69,48,.55);
+    border-radius:2px;
+    color:rgba(201,88,63,.88);
+    background:rgba(120,40,26,.10);
+    font-size:clamp(16px,1.4vw,20px);
+    transform:rotate(-1.6deg);
+    opacity:.7; pointer-events:none; user-select:none;
+    box-shadow:inset 0 0 12px rgba(160,50,30,.12);
+  }
+  .caption{
+    position:fixed; left:0; right:0;
+    bottom:clamp(30px,6vh,66px);
+    margin:0;
+    text-align:center;
+    pointer-events:none;
+    user-select:none;
+    font-size:clamp(12px,1.05vw,15.5px);
+    letter-spacing:.5em; padding-left:.5em;
+    color:rgba(233,225,205,.55);
+    text-shadow:0 0 22px rgba(0,0,0,.9);
+    opacity:0;
+    transition:opacity 1.2s ease;
+  }
+  .caption.show{ opacity:1; }
+  .back{
+    position:fixed;
+    left:clamp(20px,4.2vw,60px);
+    bottom:clamp(20px,4.2vh,42px);
+    font-size:clamp(9px,.68vw,10.5px);
+    letter-spacing:.3em;
+    color:rgba(233,225,205,.26);
+    text-decoration:none;
+    transition:color .5s ease;
+    z-index:5;
+  }
+  .back:hover{ color:rgba(233,225,205,.7); }
+  .sr-only{
+    position:absolute; width:1px; height:1px;
+    padding:0; margin:-1px; overflow:hidden;
+    clip:rect(0 0 0 0); white-space:nowrap; border:0;
+  }
+  @media (max-width:640px){
+    .mark .zh{ letter-spacing:.3em; padding-left:.3em; }
+    .mark .en{ letter-spacing:.16em; }
+    .caption{ letter-spacing:.32em; padding-left:.32em; font-size:12px; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .caption{ transition-duration:.4s; }
+  }
+</style>
 </head>
 <body>
+  <div class="stage" id="stage">
+    <h1 class="sr-only">緣起 · 一桌（再繪）：桌子如何由線與條件聚成，又如何散回線與塵</h1>
+    <canvas id="c" aria-hidden="true"></canvas>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
 
-  <div class="paper-grain" aria-hidden="true"></div>
+    <div class="mark" aria-hidden="true">
+      <span class="zh">緣起<i>VII</i></span>
+      <span class="en">A TABLE, DEPENDENTLY ARISEN</span>
+    </div>
+    <div class="seal" aria-hidden="true">觀</div>
 
-  <div id="app">
-    <header class="topbar">
-      <button id="brand" class="brand" type="button" aria-label="回到桌">
-        <span class="brand-name">照见一张桌</span>
-        <span class="brand-seal" aria-hidden="true">桌</span>
-      </button>
-      <div class="topbar-actions">
-        <button id="webBtn" class="text-btn" type="button" hidden>因缘网</button>
-        <button id="soundBtn" class="text-btn" type="button" aria-pressed="true">声 · 开</button>
-      </div>
-    </header>
-
-    <main id="stage" class="stage">
-      <h1 class="sr-only">照见一张桌</h1>
-
-      <!-- Phaser：暖木色的 2D 场景 -->
-      <div id="scene" class="scene" aria-hidden="true"></div>
-
-      <!-- 透明的可访问按钮层：文字在 DOM 里，木牌与图在 Phaser 里 -->
-      <div id="tokens" class="tokens"></div>
-
-      <div class="center-ui">
-        <button id="look" class="look" type="button" aria-label="按住，慢慢照见这张桌子的缘">
-          <svg class="ring-svg" viewBox="0 0 120 120" aria-hidden="true">
-            <circle class="ring-track" cx="60" cy="60" r="55" pathLength="100"></circle>
-            <circle id="ringFill" class="ring-fill" cx="60" cy="60" r="55" pathLength="100"></circle>
-          </svg>
-        </button>
-        <div id="centerName" class="center-name">桌</div>
-      </div>
-    </main>
-
-    <footer class="footer">
-      <p id="hint" class="hint" aria-live="polite">按住 · 慢慢照见</p>
-      <div id="caption" class="caption" aria-live="polite">
-        <p id="line" class="line"></p>
-        <p id="insight" class="insight"></p>
-      </div>
-      <nav id="roster" class="roster" aria-label="因缘谱"></nav>
-    </footer>
+    <p class="caption" id="caption"></p>
+    <a class="back" href="../index.html">← 目錄</a>
   </div>
 
-  <!-- 开场 -->
-  <section id="intro" class="veil intro is-open" role="dialog" aria-modal="true" aria-labelledby="introTitle">
-    <div class="veil-inner intro-inner">
-      <p class="intro-kicker">一张空桌，因何而来？</p>
-      <div class="intro-title-row">
-        <h2 id="introTitle" class="intro-title">照见一张桌</h2>
-        <span class="title-seal" aria-hidden="true">照</span>
-      </div>
-      <div class="intro-art" aria-hidden="true"><img src="assets/icons/table.svg" alt=""></div>
-      <p class="intro-copy">桌上什么也没有。<br>可它从来不是，独自在这里。</p>
-      <button id="startBtn" class="enter-btn" type="button"><span>照 见</span></button>
-      <p class="intro-foot">缘起 · 桌 v1　·　约五分钟　·　建议打开声音</p>
-    </div>
-  </section>
+<script>
+(() => {
+'use strict';
 
-  <!-- 一即一切 -->
-  <section id="finale" class="veil finale" role="dialog" aria-modal="true" aria-labelledby="finaleTitle" aria-hidden="true">
-    <div class="veil-inner finale-inner">
-      <p class="eyebrow">照 见</p>
-      <div id="finaleArt" class="finale-art" aria-hidden="true"></div>
-      <h2 id="finaleTitle" class="finale-title">一即一切，一切即一</h2>
-      <p class="finale-copy">桌上空无一物。可这张空桌里，<br>有山、有雨、有树、有手、有家，也有你。</p>
-      <p class="finale-echo">少哪一样，这张桌子都不在。</p>
-      <div class="finale-actions">
-        <button id="stayBtn" class="text-link" type="button">再回到桌边</button>
-        <span class="dot-sep" aria-hidden="true">·</span>
-        <button id="restartBtn" class="text-link" type="button">从头照见</button>
-      </div>
-    </div>
-  </section>
+const TAU = Math.PI * 2;
+const DUR = 58000;
 
-  <script src="vendor/phaser.min.js"></script>
-  <script src="js/data.js"></script>
-  <script src="js/scene.js"></script>
-  <script src="js/app.js"></script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d', { alpha: false });
+const capEl = document.getElementById('caption');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let W = 0, H = 0, DPR = 1, S = null, ZOOM = 1;
+
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const lerp = (a, b, t) => a + (b - a) * t;
+const smooth = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+const easeOut = t => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+
+const LIGHT = norm([-0.44, 0.86, 0.34]);
+
+/* ---------- 相機 ---------- */
+let CAM = null;
+
+function setupCamera() {
+  const eye = [-1.12, 1.02, 2.30];
+  const target = [0, 0.42, 0];
+  const fwd = norm(sub(target, eye));
+  const right = norm(cross(fwd, [0, 1, 0]));
+  const up = cross(right, fwd);
+  const fH = (H / 2) / Math.tan(34 * Math.PI / 180 / 2);
+  const fW = W * 1.45;
+  const f = Math.min(fH, fW);
+  CAM = { eye, fwd, right, up, f, cx: W * 0.50, cy: H * 0.55 };
+}
+
+function project(v) {
+  const dx = v[0] - CAM.eye[0], dy = v[1] - CAM.eye[1], dz = v[2] - CAM.eye[2];
+  const zc = dx * CAM.fwd[0] + dy * CAM.fwd[1] + dz * CAM.fwd[2];
+  if (zc < 0.06) return null;
+  const xc = dx * CAM.right[0] + dy * CAM.right[1] + dz * CAM.right[2];
+  const yc = dx * CAM.up[0] + dy * CAM.up[1] + dz * CAM.up[2];
+  return { x: CAM.cx + CAM.f * ZOOM * xc / zc, y: CAM.cy - CAM.f * ZOOM * yc / zc, z: zc };
+}
+
+function rotY(v, a) {
+  const c = Math.cos(a), s = Math.sin(a);
+  return [v[0] * c + v[2] * s, v[1], -v[0] * s + v[2] * c];
+}
+
+/* ---------- 木紋貼圖 ---------- */
+function makeWoodTexture(seed, vertical) {
+  const c = document.createElement('canvas');
+  c.width = vertical ? 256 : 512;
+  c.height = vertical ? 512 : 256;
+  const g = c.getContext('2d');
+  const w = c.width, h = c.height;
+  const rnd = mulberry32(seed);
+
+  const base = g.createLinearGradient(0, 0, w, h);
+  base.addColorStop(0, '#8a5c38');
+  base.addColorStop(0.5, '#6e4528');
+  base.addColorStop(1, '#573620');
+  g.fillStyle = base;
+  g.fillRect(0, 0, w, h);
+
+  // 大色塊
+  for (let i = 0; i < 26; i++) {
+    const x = rnd() * w, y = rnd() * h;
+    const rr = (0.06 + rnd() * 0.16) * Math.max(w, h);
+    const gg = g.createRadialGradient(x, y, 0, x, y, rr);
+    const dark = rnd() < 0.5;
+    gg.addColorStop(0, dark ? 'rgba(40,22,10,0.18)' : 'rgba(230,170,110,0.10)');
+    gg.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gg;
+    g.beginPath(); g.arc(x, y, rr, 0, TAU); g.fill();
+  }
+
+  // 木紋
+  const N = vertical ? 64 : 70;
+  for (let i = 0; i < N; i++) {
+    const p = (i + rnd() * 0.8) / N;
+    const spacing = vertical ? w : h;
+    const y0 = p * spacing;
+    const a = 0.05 + rnd() * 0.14;
+    g.strokeStyle = 'rgba(' + (30 + rnd() * 30 | 0) + ',' + (18 + rnd() * 16 | 0) + ',' + (8 + rnd() * 10 | 0) + ',' + a.toFixed(3) + ')';
+    g.lineWidth = 0.6 + rnd() * 2.4;
+    g.beginPath();
+    const steps = 64;
+    for (let k = 0; k <= steps; k++) {
+      const q = k / steps;
+      const u = q * (vertical ? h : w);
+      const wob = Math.sin(q * 9 + i * 1.7) * (vertical ? 4 : 5) + Math.sin(q * 3.2 + i) * (vertical ? 7 : 8);
+      let x, y;
+      if (vertical) { x = y0 + wob; y = u; } else { x = u; y = y0 + wob; }
+      if (k === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    }
+    g.stroke();
+  }
+
+  // 節疤
+  for (let k = 0; k < 2; k++) {
+    const cx = 40 + rnd() * (w - 80);
+    const cy = 30 + rnd() * (h - 60);
+    for (let ring = 0; ring < 5; ring++) {
+      g.beginPath();
+      g.ellipse(cx, cy, 6 + ring * 6, 3 + ring * 3, 0, 0, TAU);
+      g.strokeStyle = 'rgba(36,20,9,' + (0.20 - ring * 0.03).toFixed(3) + ')';
+      g.lineWidth = 1;
+      g.stroke();
+    }
+  }
+
+  // 淺色油光
+  for (let i = 0; i < 18; i++) {
+    const y = rnd() * h;
+    g.strokeStyle = 'rgba(235,180,120,0.06)';
+    g.lineWidth = 1 + rnd() * 2;
+    g.beginPath();
+    g.moveTo(0, y);
+    g.bezierCurveTo(w * 0.3, y - 12, w * 0.6, y + 10, w, y - 3);
+    g.stroke();
+  }
+
+  return c;
+}
+
+/* ---------- 桌子零件 ---------- */
+function addBox(parts, o) {
+  const x0 = o.x - o.w / 2, x1 = o.x + o.w / 2;
+  const y0 = o.y - o.h / 2, y1 = o.y + o.h / 2;
+  const z0 = o.z - o.d / 2, z1 = o.z + o.d / 2;
+
+  const v = [
+    [x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0],
+    [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]
+  ];
+
+  const faces = [
+    { idx: [3, 2, 6, 7], n: [0, 1, 0], kind: 'top' },
+    { idx: [0, 1, 5, 4], n: [0, -1, 0], kind: 'bottom' },
+    { idx: [0, 3, 7, 4], n: [-1, 0, 0], kind: 'side' },
+    { idx: [1, 5, 6, 2], n: [1, 0, 0], kind: 'side' },
+    { idx: [0, 1, 2, 3], n: [0, 0, -1], kind: 'side' },
+    { idx: [4, 7, 6, 5], n: [0, 0, 1], kind: 'side' }
+  ];
+
+  const part = {
+    kind: o.kind,
+    verts: v,
+    faces,
+    center: [o.x, o.y, o.z],
+    explode: o.explode || [0, 0, 0],
+    aStart: o.aStart || 0.42,
+    dStart: o.dStart || 0.74,
+    delay: o.delay || 0,
+    tex: o.tex || null,
+    grain: []
+  };
+
+  // 頂面木紋方向
+  if (o.kind === 'board') {
+    for (let i = 0; i < 3; i++) part.grain.push(i);
+  }
+  parts.push(part);
+  return part;
+}
+
+function addLeg(parts, o) {
+  const tw = o.topW / 2, bw = o.botW / 2;
+  const x = o.x, z = o.z;
+  const y0 = o.y - o.h / 2, y1 = o.y + o.h / 2;
+
+  const v = [
+    [x - bw, y0, z - bw], [x + bw, y0, z - bw], [x + bw, y0, z + bw], [x - bw, y0, z + bw],
+    [x - tw, y1, z - tw], [x + tw, y1, z - tw], [x + tw, y1, z + tw], [x - tw, y1, z + tw]
+  ];
+
+  const faces = [
+    { idx: [4, 5, 6, 7], n: [0, 1, 0], kind: 'top' },
+    { idx: [0, 1, 2, 3], n: [0, -1, 0], kind: 'bottom' },
+    { idx: [0, 4, 7, 3], n: [-1, 0, 0], kind: 'side' },
+    { idx: [1, 2, 6, 5], n: [1, 0, 0], kind: 'side' },
+    { idx: [0, 1, 5, 4], n: [0, 0, -1], kind: 'side' },
+    { idx: [3, 7, 6, 2], n: [0, 0, 1], kind: 'side' }
+  ];
+
+  parts.push({
+    kind: 'leg',
+    verts: v,
+    faces,
+    center: [x, o.y, z],
+    explode: o.explode || [0, -0.5, 0],
+    aStart: o.aStart || 0.40,
+    dStart: o.dStart || 0.76,
+    delay: o.delay || 0,
+    tex: o.tex || null,
+    grain: []
+  });
+}
+
+function buildTable() {
+  const parts = [];
+  const texA = makeWoodTexture(11, false);
+  const texB = makeWoodTexture(29, false);
+  const texC = makeWoodTexture(47, false);
+  const texLeg = makeWoodTexture(71, true);
+
+  const zs = [-0.35, -0.1167, 0.1167, 0.35];
+  for (let i = 0; i < 3; i++) {
+    addBox(parts, {
+      kind: 'board',
+      x: 0, y: 0.6975, z: (zs[i] + zs[i + 1]) / 2,
+      w: 1.40, h: 0.045, d: zs[i + 1] - zs[i] - 0.003,
+      explode: [0, 0.22 + i * 0.03, 0.02 * (i - 1)],
+      aStart: 0.430 + i * 0.015,
+      dStart: 0.760 + i * 0.008,
+      tex: [texA, texB, texC][i]
+    });
+  }
+
+  const lx = 0.61, lz = 0.26;
+  const legPos = [[-lx, -lz], [lx, -lz], [-lx, lz], [lx, lz]];
+  legPos.forEach(([x, z], i) => {
+    addLeg(parts, {
+      x, y: 0.3375, z,
+      topW: 0.058, botW: 0.040, h: 0.675,
+      explode: [0, -0.18 - i * 0.012, 0],
+      aStart: 0.360 + i * 0.008,
+      dStart: 0.780,
+      tex: texLeg,
+      delay: i * 0.01
+    });
+  });
+
+  addBox(parts, { kind: 'apron', x: 0, y: 0.6375, z: 0.247, w: 1.18, h: 0.068, d: 0.025, explode: [0, 0.05, 0.22], aStart: 0.400, dStart: 0.760, tex: texA });
+  addBox(parts, { kind: 'apron', x: 0, y: 0.6375, z: -0.247, w: 1.18, h: 0.068, d: 0.025, explode: [0, 0.05, -0.22], aStart: 0.410, dStart: 0.768, tex: texB });
+  addBox(parts, { kind: 'apron', x: 0.5725, y: 0.6375, z: 0, w: 0.025, h: 0.068, d: 0.56, explode: [0.22, 0.05, 0], aStart: 0.410, dStart: 0.772, tex: texA });
+  addBox(parts, { kind: 'apron', x: -0.5725, y: 0.6375, z: 0, w: 0.025, h: 0.068, d: 0.56, explode: [-0.22, 0.05, 0], aStart: 0.420, dStart: 0.776, tex: texC });
+
+  return parts;
+}
+
+/* ---------- 粒子（木纖維） ---------- */
+function buildFibers(parts) {
+  const rnd = mulberry32(99);
+  const fibers = [];
+  for (const part of parts) {
+    const n = part.kind === 'board' ? 160 : (part.kind === 'leg' ? 56 : 34);
+    for (let i = 0; i < n; i++) {
+      // 取表面附近的點
+      const f = part.faces[(rnd() * 4) | 0];
+      const p = part.verts[f.idx[(rnd() * 4) | 0]];
+      const dir = norm([rnd() - 0.5, rnd() - 0.5, rnd() - 0.5]);
+      fibers.push({
+        part,
+        local: [p[0] + (rnd() - 0.5) * 0.04, p[1] + (rnd() - 0.5) * 0.04, p[2] + (rnd() - 0.5) * 0.04],
+        dir,
+        spread: 0.5 + rnd() * 1.1,
+        ph: rnd() * TAU,
+        tone: rnd()
+      });
+    }
+  }
+  return fibers;
+}
+
+/* ---------- 場景 ---------- */
+function buildScene() {
+  S = {};
+  S.parts = buildTable();
+  S.fibers = buildFibers(S.parts);
+  S.dust = Array.from({ length: 60 }, () => {
+    const r = mulberry32(Math.random() * 1e6 | 0);
+    return { x: r() * W, y: r() * H, r: 0.7 + r() * 1.4, ph: r() * TAU, sp: 0.2 + r() * 0.6 };
+  });
+}
+
+/* ---------- 時間 ---------- */
+function partProgress(p, part) {
+  const a = smooth(clamp((p - part.aStart) / 0.13, 0, 1));
+  const d = smooth(clamp((p - part.dStart) / 0.14, 0, 1));
+  const k = (1 - a) + d;
+  return {
+    offset: [part.explode[0] * k, part.explode[1] * k, part.explode[2] * k],
+    tilt: 0.10 * k * (part.kind === 'board' ? 1 : 0.4),
+    k
+  };
+}
+
+function partAlpha(p, part) {
+  const inA = smooth(clamp((p - 0.30 - part.delay * 0.3) / 0.10, 0, 1));
+  const outA = smooth(clamp((p - 0.770 - part.delay * 0.2) / 0.10, 0, 1));
+  return inA * (1 - outA);
+}
+
+/* ---------- 貼圖到四邊形 ---------- */
+function fillQuad(pts, fill) {
+  ctx.beginPath();
+  ctx.moveTo(pts[0].x, pts[0].y);
+  for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.fill();
+}
+
+function textureQuad(img, pts, alpha, lit) {
+  const p0 = pts[0], p1 = pts[1], p3 = pts[3];
+  if (!p0 || !p1 || !p3) return;
+
+  // 底色（補透視誤差）
+  fillQuad(pts, lit);
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(pts[0].x, pts[0].y);
+  for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+  ctx.closePath();
+  ctx.clip();
+  ctx.globalAlpha = alpha;
+
+  const e1x = (p1.x - p0.x) / img.width;
+  const e1y = (p1.y - p0.y) / img.width;
+  const e2x = (p3.x - p0.x) / img.height;
+  const e2y = (p3.y - p0.y) / img.height;
+  ctx.transform(e1x, e1y, e2x, e2y, p0.x, p0.y);
+  ctx.drawImage(img, 0, 0);
+  ctx.restore();
+
+  // 光照
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(pts[0].x, pts[0].y);
+  for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+  ctx.closePath();
+  ctx.clip();
+  ctx.globalAlpha = alpha;
+  const g = ctx.createLinearGradient(p0.x, p0.y, pts[2].x, pts[2].y);
+  g.addColorStop(0, 'rgba(255,242,218,0.34)');
+  g.addColorStop(0.45, 'rgba(210,170,130,0.10)');
+  g.addColorStop(1, 'rgba(30,18,11,0.38)');
+  ctx.globalCompositeOperation = 'multiply';
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+}
+
+/* ---------- 房間 ---------- */
+function drawRoom(p, t) {
+  const fall = smooth(clamp((p - 0.76) / 0.14, 0, 1));
+  const light = 0.75 - 0.35 * fall;
+
+  const wall = ctx.createLinearGradient(0, 0, 0, H);
+  wall.addColorStop(0, '#0a0806');
+  wall.addColorStop(0.48, '#171009');
+  wall.addColorStop(0.62, '#1e150d');
+  wall.addColorStop(1, '#0a0705');
+  ctx.fillStyle = wall;
+  ctx.fillRect(0, 0, W, H);
+
+  // 窗光
+  const g = ctx.createRadialGradient(W * 0.33, H * 0.40, 0, W * 0.33, H * 0.40, Math.max(W, H) * 0.55);
+  g.addColorStop(0, 'rgba(255,206,146,' + (0.20 * light).toFixed(3) + ')');
+  g.addColorStop(0.32, 'rgba(220,154,96,' + (0.08 * light).toFixed(3) + ')');
+  g.addColorStop(1, 'rgba(120,80,50,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  // 地面
+  const floorY = H * 0.66;
+  const floor = ctx.createLinearGradient(0, floorY, 0, H);
+  floor.addColorStop(0, 'rgba(28,20,13,0.55)');
+  floor.addColorStop(1, 'rgba(7,5,4,0.9)');
+  ctx.fillStyle = floor;
+  ctx.fillRect(0, floorY, W, H - floorY);
+
+  // 地上的一灘光
+  const fp = ctx.createRadialGradient(W * 0.48, H * 0.79, 0, W * 0.48, H * 0.79, W * 0.40);
+  fp.addColorStop(0, 'rgba(232,164,100,' + (0.11 * light).toFixed(3) + ')');
+  fp.addColorStop(0.55, 'rgba(200,132,80,' + (0.04 * light).toFixed(3) + ')');
+  fp.addColorStop(1, 'rgba(200,132,80,0)');
+  ctx.save();
+  ctx.translate(W * 0.48, H * 0.79);
+  ctx.scale(1, 0.24);
+  ctx.translate(-W * 0.48, -H * 0.79);
+  ctx.fillStyle = fp;
+  ctx.beginPath(); ctx.arc(W * 0.48, H * 0.79, W * 0.40, 0, TAU); ctx.fill();
+  ctx.restore();
+
+  // 浮塵
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  for (const d of S.dust) {
+    const y = ((d.y - t * 0.005 * d.sp) % H + H) % H;
+    const tw = 0.5 + 0.5 * Math.sin(t * 0.0008 + d.ph);
+    const a = 0.045 * light * (0.3 + 0.7 * tw);
+    ctx.fillStyle = 'rgba(245,218,170,' + a.toFixed(3) + ')';
+    ctx.beginPath();
+    ctx.arc(d.x + Math.sin(t * 0.0003 + d.ph) * 7, y, d.r, 0, TAU);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+/* ---------- 投影 ---------- */
+function shadowOf(p) {
+  const k = p[1] / LIGHT[1];
+  return [p[0] - LIGHT[0] * k, 0.001, p[2] - LIGHT[2] * k];
+}
+
+function drawShadow(p, yaw) {
+  const gt = S.parts[1];
+  const st = partProgress(p, gt);
+  const alpha = smooth(clamp((p - 0.32) / 0.14, 0, 1)) * (1 - smooth(clamp((p - 0.76) / 0.10, 0, 1)));
+  if (alpha <= 0.01) return;
+
+  const corners = [
+    [-0.70, 0.72, 0.35], [0.70, 0.72, 0.35], [0.70, 0.72, -0.35], [-0.70, 0.72, -0.35]
+  ];
+  const pts = [];
+  for (const c of corners) {
+    const q = rotY([c[0], c[1] + st.offset[1], c[2] + st.offset[2]], yaw);
+    const sp = project(shadowOf(q));
+    if (sp) pts.push(sp);
+  }
+  if (pts.length < 4) return;
+
+  const xs = pts.map(q => q.x), ys = pts.map(q => q.y);
+  const bx = Math.min(...xs), by = Math.min(...ys);
+  const bw = Math.max(...xs) - bx, bh = Math.max(...ys) - by;
+  const cx = (pts[0].x + pts[2].x) / 2, cy = (pts[0].y + pts[2].y) / 2;
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(pts[0].x, pts[0].y);
+  for (let i = 1; i < 4; i++) ctx.lineTo(pts[i].x, pts[i].y);
+  ctx.closePath();
+  ctx.clip();
+  const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(bw, bh) * 0.62);
+  g.addColorStop(0, 'rgba(0,0,0,' + (0.36 * alpha).toFixed(3) + ')');
+  g.addColorStop(0.55, 'rgba(0,0,0,' + (0.16 * alpha).toFixed(3) + ')');
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(bx - 4, by - 4, bw + 8, bh + 8);
+  ctx.restore();
+
+  // 桌腳接觸影
+  ctx.save();
+  const legs = [[-0.61, -0.26], [0.61, -0.26], [-0.61, 0.26], [0.61, 0.26]];
+  for (const [x, z] of legs) {
+    const q = rotY([x, 0, z], yaw);
+    const sp = project(q);
+    if (!sp) continue;
+    const r = 40 * (sp.z / 2.4);
+    const gg = ctx.createRadialGradient(sp.x, sp.y, 0, sp.x, sp.y, r);
+    gg.addColorStop(0, 'rgba(0,0,0,' + (0.50 * alpha).toFixed(3) + ')');
+    gg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = gg;
+    ctx.save();
+    ctx.translate(sp.x, sp.y);
+    ctx.scale(1, 0.3);
+    ctx.translate(-sp.x, -sp.y);
+    ctx.beginPath(); ctx.arc(sp.x, sp.y, r, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+/* ---------- 桌子 ---------- */
+function transformedFace(part, f, p, yaw) {
+  const st = partProgress(p, part);
+  const pts3 = f.idx.map(i => {
+    let v = part.verts[i];
+    if (st.tilt) {
+      const c = part.center;
+      const dx = v[0] - c[0], dz = v[2] - c[2];
+      const ca = Math.cos(st.tilt), sa = Math.sin(st.tilt);
+      v = [c[0] + dx * ca + dz * sa, v[1], c[2] - dx * sa + dz * ca];
+    }
+    v = [v[0] + st.offset[0], v[1] + st.offset[1], v[2] + st.offset[2]];
+    return rotY(v, yaw);
+  });
+  const n = rotY(f.n, yaw);
+  const proj = pts3.map(project);
+  if (proj.some(q => !q)) return null;
+  const c = [0, 0, 0];
+  for (const v of pts3) { c[0] += v[0] / 4; c[1] += v[1] / 4; c[2] += v[2] / 4; }
+  const view = norm(sub(c, CAM.eye));
+  if (dot(n, view) > -0.02) return null;
+  const z = (proj[0].z + proj[1].z + proj[2].z + proj[3].z) / 4;
+  return { part, f, pts3, proj, n, z, alpha: partAlpha(p, part) };
+}
+
+function drawPart(part, p, yaw) {
+  const list = [];
+  for (const f of part.faces) {
+    const d = transformedFace(part, f, p, yaw);
+    if (d) list.push(d);
+  }
+  list.sort((a, b) => b.z - a.z);
+
+  for (const face of list) {
+    const { f, proj, n, alpha } = face;
+    if (alpha <= 0.01) continue;
+
+    const lam = Math.max(0, dot(n, LIGHT));
+    const shade = 0.40 + 0.88 * lam;
+
+    let base;
+    if (f.kind === 'top') base = [142, 96, 58];
+    else if (f.kind === 'bottom') base = [38, 24, 14];
+    else base = part.kind === 'leg' ? [72, 46, 28] : [80, 50, 30];
+
+    const lit = 'rgb(' + Math.min(255, base[0] * shade | 0) + ',' + Math.min(255, base[1] * shade | 0) + ',' + Math.min(255, base[2] * shade | 0) + ')';
+    const dark = 'rgb(' + (base[0] * shade * 0.5 | 0) + ',' + (base[1] * shade * 0.5 | 0) + ',' + (base[2] * shade * 0.5 | 0) + ')';
+
+    if (f.kind === 'top' && part.tex) {
+      const quad = [proj[0], proj[1], proj[2], proj[3]];
+      textureQuad(part.tex, quad, alpha, lit);
+      ctx.beginPath();
+      ctx.moveTo(proj[0].x, proj[0].y);
+      ctx.lineTo(proj[1].x, proj[1].y);
+      ctx.strokeStyle = 'rgba(255,214,160,' + (0.55 * alpha).toFixed(3) + ')';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    } else if (part.kind === 'leg' && part.tex && f.kind === 'side') {
+      const quad = [proj[1], proj[0], proj[3], proj[2]];
+      textureQuad(part.tex, quad, alpha * 0.95, lit);
+    } else {
+      const g = ctx.createLinearGradient(proj[0].x, proj[0].y, proj[2].x, proj[2].y);
+      g.addColorStop(0, lit);
+      g.addColorStop(1, dark);
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      fillQuad(proj, g);
+      ctx.restore();
+    }
+
+    ctx.save();
+    ctx.globalAlpha = alpha * 0.55;
+    ctx.beginPath();
+    ctx.moveTo(proj[0].x, proj[0].y);
+    for (let i = 1; i < 4; i++) ctx.lineTo(proj[i].x, proj[i].y);
+    ctx.closePath();
+    ctx.strokeStyle = 'rgba(0,0,0,0.8)';
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+    ctx.restore();
+  }
+}
+
+function drawTable(p, yaw, t) {
+  const legsBack = [], legsFront = [], apronsBack = [], apronsSide = [], apronsFront = [], boards = [];
+  for (const part of S.parts) {
+    if (part.kind === 'leg') (part.center[2] > 0 ? legsFront : legsBack).push(part);
+    else if (part.kind === 'apron') {
+      if (part.center[2] < -0.1) apronsBack.push(part);
+      else if (part.center[2] > 0.1) apronsFront.push(part);
+      else apronsSide.push(part);
+    } else boards.push(part);
+  }
+
+  for (const part of legsBack) drawPart(part, p, yaw);
+  for (const part of apronsBack) drawPart(part, p, yaw);
+  for (const part of apronsSide) drawPart(part, p, yaw);
+  for (const part of apronsFront) drawPart(part, p, yaw);
+  for (const part of legsFront) drawPart(part, p, yaw);
+  for (const part of boards) drawPart(part, p, yaw);
+}
+
+/* ---------- 線框 ---------- */
+function drawWire(p, yaw) {
+  const a1 = smooth(clamp((p - 0.10) / 0.07, 0, 1)) * (1 - smooth(clamp((p - 0.27) / 0.05, 0, 1)));
+  const a2 = smooth(clamp((p - 0.765) / 0.08, 0, 1)) * (1 - smooth(clamp((p - 0.925) / 0.04, 0, 1)));
+  const a = Math.min(1, a1 + a2);
+  if (a <= 0.01) return;
+
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  for (const part of S.parts) {
+    const st = partProgress(p, part);
+    const pts = part.verts.map(v => {
+      let q = [v[0] + st.offset[0], v[1] + st.offset[1], v[2] + st.offset[2]];
+      return project(rotY(q, yaw));
+    });
+    const edges = [
+      [0, 1], [1, 2], [2, 3], [3, 0],
+      [4, 5], [5, 6], [6, 7], [7, 4],
+      [0, 4], [1, 5], [2, 6], [3, 7]
+    ];
+    ctx.strokeStyle = 'rgba(244,202,146,' + (0.55 * a).toFixed(3) + ')';
+    ctx.lineWidth = 1.05;
+    for (const [i, j] of edges) {
+      const A = pts[i], B = pts[j];
+      if (!A || !B) continue;
+      ctx.beginPath();
+      ctx.moveTo(A.x, A.y);
+      ctx.lineTo(B.x, B.y);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+/* ---------- 纖維 ---------- */
+function drawFibers(p, yaw, t) {
+  const materialize = smooth(clamp((p - 0.24) / 0.16, 0, 1));
+  const dissolve = smooth(clamp((p - 0.755) / 0.16, 0, 1));
+  const phase = materialize * (1 - dissolve) + dissolve;
+  const a = Math.sin(Math.PI * clamp(phase, 0, 1)) * 0.95;
+  if (a <= 0.01) return;
+
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  for (const fib of S.fibers) {
+    const st = partProgress(p, fib.part);
+    const outward = dissolve > 0.01 ? dissolve : (1 - materialize);
+    const q = [
+      fib.local[0] + st.offset[0] + fib.dir[0] * fib.spread * outward,
+      fib.local[1] + st.offset[1] + fib.dir[1] * fib.spread * outward,
+      fib.local[2] + st.offset[2] + fib.dir[2] * fib.spread * outward
+    ];
+    const sp = project(rotY(q, yaw));
+    if (!sp) continue;
+    const tw = 0.5 + 0.5 * Math.sin(t * 0.002 + fib.ph);
+    const alpha = a * (0.25 + 0.65 * tw);
+    ctx.fillStyle = fib.tone < 0.5
+      ? 'rgba(214,160,100,' + alpha.toFixed(3) + ')'
+      : 'rgba(120,80,48,' + alpha.toFixed(3) + ')';
+    ctx.fillRect(sp.x, sp.y, 2.1, 2.1);
+  }
+  ctx.restore();
+}
+
+/* ---------- 塵 ---------- */
+function drawDust(p, t) {
+  const a = smooth(clamp((p - 0.75) / 0.12, 0, 1)) * (1 - smooth(clamp((p - 0.98) / 0.02, 0, 1)));
+  if (a <= 0.01) return;
+  ctx.save();
+  for (let i = 0; i < 50; i++) {
+    const r = mulberry32(i * 31 + 7);
+    const x0 = W * (0.15 + r() * 0.7);
+    const y0 = H * (0.5 + r() * 0.3);
+    const fall = ((t * 0.02 + i * 0.07) % 1);
+    const x = x0 + Math.sin(fall * 4 + i) * 20;
+    const y = y0 + fall * H * 0.18;
+    ctx.globalAlpha = a * (1 - fall) * 0.4;
+    ctx.fillStyle = 'rgba(200,172,132,1)';
+    ctx.fillRect(x, y, 1.4, 1.4);
+  }
+  ctx.restore();
+}
+
+/* ---------- 世界 ---------- */
+function drawWorld(p, t) {
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.globalAlpha = 1;
+  ctx.globalCompositeOperation = 'source-over';
+
+  drawRoom(p, t);
+
+  ZOOM = 0.78 + 0.22 * smooth(clamp((p - 0.40) / 0.20, 0, 1)) * (1 - smooth(clamp((p - 0.76) / 0.06, 0, 1)));
+
+  const yaw = 0.34 + 0.045 * Math.sin((p - 0.2) * 2.1);
+  drawShadow(p, yaw);
+
+  drawTable(p, yaw, t);
+  drawFibers(p, yaw, t);
+  drawWire(p, yaw);
+  drawDust(p, t);
+
+  const edge = Math.min(smooth(clamp(p / 0.012, 0, 1)), smooth(clamp((1 - p) / 0.015, 0, 1)));
+  if (edge < 0.999) {
+    ctx.fillStyle = 'rgba(4,3,3,' + (1 - edge).toFixed(3) + ')';
+    ctx.fillRect(0, 0, W, H);
+  }
+}
+
+/* ---------- 字幕 ---------- */
+const CAPS = [
+  { from: 0.00, to: 0.10, text: '一張桌子，從哪裡來？' },
+  { from: 0.10, to: 0.26, text: '先有木，還是先有桌？' },
+  { from: 0.26, to: 0.40, text: '木　水　土　光' },
+  { from: 0.40, to: 0.60, text: '鋸　刨　榫　時' },
+  { from: 0.60, to: 0.76, text: '此有故彼有' },
+  { from: 0.76, to: 0.94, text: '所謂桌者，即非桌，是名桌' },
+  { from: 0.94, to: 1.00, text: '緣聚則成，緣散則空' }
+];
+
+function captionAt(p) {
+  for (const c of CAPS) if (p >= c.from && p < c.to) return c.text;
+  return CAPS[CAPS.length - 1].text;
+}
+
+/* ---------- 版面 ---------- */
+function layout() {
+  W = window.innerWidth;
+  H = window.innerHeight;
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  canvas.width = Math.round(W * DPR);
+  canvas.height = Math.round(H * DPR);
+  canvas.style.width = W + 'px';
+  canvas.style.height = H + 'px';
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.fillStyle = '#070605';
+  ctx.fillRect(0, 0, W, H);
+  setupCamera();
+  buildScene();
+}
+
+/* ---------- 主循環 ---------- */
+let t0 = 0, last = 0, frozen = false, frozenP = 0, fps = 60;
+let curCap = '';
+
+function frame(now) {
+  if (!t0) { t0 = now; last = now; }
+  let dt = now - last;
+  last = now;
+  if (dt < 0) dt = 0;
+  if (dt > 48) dt = 48;
+  if (dt > 0) fps = fps * 0.93 + (1000 / dt) * 0.07;
+
+  const p = frozen ? frozenP : (now - t0) % DUR / DUR;
+  drawWorld(p, now / 1000);
+
+  const text = captionAt(p);
+  if (text !== curCap) {
+    curCap = text;
+    capEl.classList.remove('show');
+    setTimeout(() => {
+      capEl.textContent = text;
+      capEl.classList.add('show');
+    }, 420);
+  }
+
+  window.__v7 = { p: +p.toFixed(3), fps: Math.round(fps) };
+}
+
+function loop(now) {
+  frame(now);
+  requestAnimationFrame(loop);
+}
+
+layout();
+requestAnimationFrame(loop);
+
+window.addEventListener('resize', () => {
+  clearTimeout(window.__rz);
+  window.__rz = setTimeout(layout, 180);
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) last = performance.now();
+});
+
+window.__v7Seek = v => {
+  frozenP = ((v % 1) + 1) % 1;
+  frozen = true;
+};
+window.__v7Play = () => {
+  frozen = false;
+  t0 = performance.now() - frozenP * DUR;
+};
+})();
+</script>
 </body>
 </html>

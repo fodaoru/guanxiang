@@ -47,7 +47,7 @@
 
 无第三方依赖，无构建步骤，不需要联网。
 
-同系列的另一件小品是「缘起 · 桌 v1」：见 [`../table-v1/index.html`](../table-v1/index.html) 与 [`../table-v1/README.md`](../table-v1/README.md)。
+同系列的另一件小品是「缘起 · 一桌（再绘）」：见 [`../table-v1/index.html`](../table-v1/index.html) 与 [`../table-v1/README.md`](../table-v1/README.md)。
 
 ## 想自己改的地方
 
