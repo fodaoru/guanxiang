@@ -2,6 +2,8 @@
 
 三件可以「照见」的小品：把目光停在一件寻常之物上，看它由多少因缘暂时聚成。
 
+> **线上地址**：<https://fodaoru.github.io/guanxiang/>　·　桌 v2：<https://fodaoru.github.io/guanxiang/table-v2/>
+
 | 版本 | 照见什么 | 怎么做的 | 入口 |
 | --- | --- | --- | --- |
 | **缘起 · 米粒 v1** | 一粒米：稻、种、土、水、云、雨、阳、风、农、时、你 | 原生 HTML / CSS / JS + 手绘 SVG，无依赖；按住慢慢照见 | [`rice-v1/index.html`](rice-v1/index.html) · [`rice-v1/README.md`](rice-v1/README.md) |
