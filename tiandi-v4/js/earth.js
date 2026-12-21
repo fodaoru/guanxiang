@@ -189,10 +189,22 @@
 
     _loadImage(url) {
       return new Promise((resolve, reject) => {
-        const img = new Image();
-        img.onload = () => resolve(img);
-        img.onerror = () => reject(new Error('texture load: ' + url));
-        img.src = url;
+        let tries = 0;
+        const load = () => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => {
+            tries++;
+            if (tries < 3) {
+              window.setTimeout(load, 300 * tries);
+            } else {
+              reject(new Error('texture load: ' + url));
+            }
+          };
+          // 网络偶尔抖一下时就再试两张；换一个查询串，避开失败的缓存项。
+          img.src = tries ? url + '?retry=' + tries : url;
+        };
+        load();
       });
     }
 
