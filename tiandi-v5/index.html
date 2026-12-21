@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050c0a">
+  <meta name="color-scheme" content="dark">
+  <title>观天地 · 缘起 · 天地 v5 · 群生</title>
+  <meta name="description" content="天地感而万物化生。镜头贴近一颗墨色的地球，光、水、风、土在地表聚散；缘聚则形生，缘散则形灭。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23060e0b'/%3E%3Cpath d='M8 67Q50 35 92 67' fill='none' stroke='%23d5ae71' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='70' cy='28' r='8' fill='%23e6c27b'/%3E%3Cpath d='M44 65q-2-17 3-24M50 50l-9-8M51 47l9-8' fill='none' stroke='%2392b68b' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="app" data-mode="wide">
+    <header class="topbar">
+      <div class="brand" aria-label="观天地">
+        <span class="brand-name">观天地</span>
+        <span class="brand-seal" aria-hidden="true">群</span>
+        <span class="brand-ver">v5</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="lookBtn" class="text-btn" type="button" disabled>看一物</button>
+        <button id="pauseBtn" class="text-btn" type="button" disabled>停</button>
+        <button id="soundBtn" class="text-btn" type="button" aria-pressed="true">声 · 开</button>
+      </div>
+    </header>
+
+    <main id="stage" class="stage">
+      <h1 class="sr-only">观天地 · 缘起 · 天地 v5 · 群生</h1>
+      <p class="sr-only">一颗墨色的地球，镜头落在它的一段弧形地表上。地表有苔、草、花、树、菌、鱼、蝶、鸟、鹿，也有很小的人。光、水、风、土在球面上聚散：哪里的缘凑齐，哪里就短暂地生出一个形；缘一散，形便拆回尘、水与气，又成为别处的缘。万物同时有初生、有盛、有灭。</p>
+
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <div class="grain" aria-hidden="true"></div>
+
+      <p class="epigraph">
+        <span class="epigraph-text">天地感而万物化生。</span>
+        <span class="epigraph-source">《周易 · 咸 · 彖》</span>
+      </p>
+
+      <div id="note" class="note" aria-live="polite" aria-atomic="true">
+        <span id="noteLabel" class="note-label"></span>
+        <p id="noteText" class="note-text"></p>
+      </div>
+
+      <p id="reduceNote" class="sr-only" hidden></p>
+    </main>
+  </div>
+
+  <section id="intro" class="veil intro is-open" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <div class="veil-inner intro-layout">
+      <div class="intro-copy">
+        <p class="intro-kicker">缘起 · 天地 v5</p>
+        <h2 id="introTitle" class="intro-title">天地<span class="intro-sub">群生</span></h2>
+        <blockquote class="intro-quote">
+          天地感而万物化生。
+          <span class="intro-source">《周易 · 咸 · 彖》</span>
+        </blockquote>
+        <p class="intro-lead">一颗墨色的地球。<br>镜头落到它的表面——<br>光、水、风、土聚，就有一物生；缘散，就回到同一片天地里。</p>
+        <p class="intro-cycle">光 <i>·</i> 水 <i>·</i> 风 <i>·</i> 土 <i>⇒</i> 形 <i>⇒</i> 尘</p>
+        <button id="startBtn" class="enter-btn" type="button">入观</button>
+        <p class="intro-foot">一物，是一次暂聚<br>此有故彼有，此生故彼生</p>
+      </div>
+
+      <div class="intro-world" aria-hidden="true">
+        <svg class="intro-globe" viewBox="0 0 560 560" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="v5IntroBody" cx="36%" cy="27%" r="78%">
+              <stop offset="0" stop-color="#69816a"/>
+              <stop offset="0.3" stop-color="#2c4739"/>
+              <stop offset="0.67" stop-color="#10231b"/>
+              <stop offset="1" stop-color="#050c09"/>
+            </radialGradient>
+            <radialGradient id="v5IntroRim" cx="65%" cy="78%" r="70%">
+              <stop offset="0" stop-color="#f4d894" stop-opacity="0.9"/>
+              <stop offset="0.38" stop-color="#c69b5e" stop-opacity="0.32"/>
+              <stop offset="1" stop-color="#9c7f53" stop-opacity="0"/>
+            </radialGradient>
+            <clipPath id="v5IntroClip"><circle cx="280" cy="285" r="208"/></clipPath>
+            <linearGradient id="v5IntroInk" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#12291f" stop-opacity="0"/>
+              <stop offset="0.5" stop-color="#08150f" stop-opacity="0.85"/>
+              <stop offset="1" stop-color="#07100c" stop-opacity="0.2"/>
+            </linearGradient>
+          </defs>
+
+          <circle cx="280" cy="285" r="225" fill="#c49a60" opacity="0.045"/>
+          <circle cx="280" cy="285" r="208" fill="url(#v5IntroBody)"/>
+          <g clip-path="url(#v5IntroClip)">
+            <path d="M74 326C128 260 164 252 208 282 251 311 280 346 317 352 364 360 391 326 419 268 436 231 456 221 497 216L512 350 495 510 58 510Z" fill="#0a1812" opacity="0.72"/>
+            <path d="M84 303C128 256 163 256 193 274 228 295 245 323 290 330 329 336 352 305 371 268 390 233 411 217 444 211 461 207 483 211 503 219" fill="none" stroke="#d6b57d" stroke-opacity="0.37" stroke-width="1.8"/>
+            <path d="M73 354C138 383 237 385 332 355 410 330 453 296 497 284" fill="none" stroke="#acc9b6" stroke-opacity="0.2" stroke-width="1.6"/>
+            <path d="M83 404C171 443 280 433 364 399 421 375 463 351 496 350" fill="none" stroke="#d6b57d" stroke-opacity="0.16" stroke-width="1.6"/>
+            <path d="M116 244C180 219 239 218 285 232 338 248 372 235 421 195" fill="none" stroke="#8ca9c4" stroke-opacity="0.18" stroke-width="1.6"/>
+            <path d="M89 439C191 474 306 455 399 419 443 402 477 390 506 391" fill="none" stroke="#d6b57d" stroke-opacity="0.12" stroke-width="1.5"/>
+            <path d="M206 260C238 244 274 247 301 269 326 290 329 325 328 375 326 420 307 458 275 484 238 482 199 448 177 402 156 360 173 285 206 260Z" fill="url(#v5IntroInk)" opacity="0.62"/>
+            <ellipse cx="280" cy="285" rx="208" ry="66" fill="none" stroke="#d6b57d" stroke-opacity="0.1" stroke-width="1" transform="rotate(-17 280 285)"/>
+            <ellipse cx="280" cy="285" rx="208" ry="129" fill="none" stroke="#d6b57d" stroke-opacity="0.09" stroke-width="1" transform="rotate(13 280 285)"/>
+          </g>
+          <circle cx="280" cy="285" r="208" fill="none" stroke="url(#v5IntroRim)" stroke-width="2.5"/>
+          <circle cx="280" cy="285" r="211" fill="none" stroke="#e3c383" stroke-opacity="0.11" stroke-width="15"/>
+          <circle cx="280" cy="285" r="232" fill="none" stroke="#e3c383" stroke-opacity="0.13" stroke-width="1" stroke-dasharray="1 9" stroke-linecap="round"/>
+
+          <g fill="none" stroke-linecap="round">
+            <path d="M30 368C97 352 150 369 196 406" stroke="#e6c37e" stroke-opacity="0.5" stroke-width="1.3"/>
+            <path d="M362 149C410 141 463 152 536 191" stroke="#9fc7cc" stroke-opacity="0.4" stroke-width="1.1"/>
+            <path d="M66 213C105 178 142 165 188 163" stroke="#d8d9c2" stroke-opacity="0.34" stroke-width="1"/>
+            <path d="M391 466C421 426 455 412 498 412" stroke="#b99265" stroke-opacity="0.45" stroke-width="1.2"/>
+          </g>
+          <g fill="#e4c88e">
+            <circle cx="33" cy="368" r="2.3"/><circle cx="536" cy="191" r="2.1" fill="#a7cdd0"/>
+            <circle cx="66" cy="213" r="1.9" fill="#e4e0c1"/><circle cx="498" cy="412" r="2.2" fill="#d0aa79"/>
+          </g>
+          <g fill="#c1d4bc">
+            <circle cx="104" cy="433" r="1.4" opacity="0.7"/><circle cx="444" cy="95" r="1.2" opacity="0.55"/>
+            <circle cx="121" cy="102" r="1.1" opacity="0.5"/><circle cx="478" cy="299" r="1.3" opacity="0.5"/>
+          </g>
+        </svg>
+        <p class="intro-caption">镜头将降到它的表面</p>
+      </div>
+    </div>
+  </section>
+
+  <noscript>
+    <p class="noscript">万物正在聚散。请允许 JavaScript，再看它一眼。</p>
+  </noscript>
+
+  <script src="js/data.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
