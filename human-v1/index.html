@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#040b08">
+  <meta name="color-scheme" content="dark">
+  <title>观人 · 缘起 · 人 v1 · 天地之子</title>
+  <meta name="description" content="一个人的缘起链：天地 → 日月 → 风雨 → 水土 → 五谷 → 父母 → 人。一老一小，两条来处，都是天地的儿子。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23050d0a'/%3E%3Ccircle cx='50' cy='50' r='29' fill='none' stroke='%23d3b074' stroke-width='2'/%3E%3Cpath d='M50 31c13 0 21 10 21 23 0 10-8 16-21 16M50 31c-13 0-21 10-21 23 0 10 8 16 21 16M50 31v37' fill='none' stroke='%23e6d7b8' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="app" data-layout="wide">
+    <header class="topbar">
+      <div class="brand" aria-label="观人">
+        <span class="brand-name">观人</span>
+        <span class="brand-seal" aria-hidden="true">人</span>
+        <span class="brand-ver">v1</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="traceBtn" class="text-btn" type="button" disabled>溯源</button>
+        <button id="soundBtn" class="text-btn" type="button" aria-pressed="true">声 · 开</button>
+      </div>
+    </header>
+
+    <main id="stage" class="stage">
+      <h1 class="sr-only">观人 · 缘起 · 人 v1 · 天地之子</h1>
+      <p class="sr-only">一个人从哪里来？天地生日月，日月行而有风雨，风雨化水土，水土养五谷；五谷养父母，父母生我。一个人，二个人，所有人，往上追，都从同一个天地来。画面中是一老一小两个人，各自从天地那里有一条缘起链，链上的每一节都是他们的来处。</p>
+
+      <canvas id="sky" aria-hidden="true"></canvas>
+
+      <p class="epigraph">
+        <span class="epigraph-text">乾，天也，故称乎父；<br>坤，地也，故称乎母。</span>
+        <span class="epigraph-source">《周易 · 说卦》</span>
+      </p>
+
+      <div id="halo" class="halo" aria-hidden="true"></div>
+
+      <svg id="lines" class="lines" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg>
+
+      <div id="nodes" class="nodes"></div>
+
+      <div class="people" role="img" aria-label="一位老人和一个孩子并排站着，一同抬头望向天空">
+        <div class="person elder" id="personElder" aria-hidden="true">
+          <svg viewBox="0 0 240 360" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="gradElder" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#b7a67d" stop-opacity="0.94"/>
+                <stop offset="0.5" stop-color="#6e7054" stop-opacity="0.96"/>
+                <stop offset="1" stop-color="#1b2c24" stop-opacity="0.98"/>
+              </linearGradient>
+            </defs>
+            <g fill="#c9bea4" stroke="#e4c992" stroke-opacity="0.4" stroke-width="1.45" stroke-linejoin="round">
+              <ellipse cx="120" cy="18" rx="16" ry="13"/>
+              <path d="M120 30c26 0 41 21 40 49-1 28-18 44-40 45-22-1-39-17-40-45-1-28 14-49 40-49Z"/>
+            </g>
+            <g fill="url(#gradElder)" stroke="#e4c992" stroke-opacity="0.38" stroke-width="1.5" stroke-linejoin="round">
+              <path d="M107 117l-2 33q15 9 30 0l-2-33Z"/>
+              <path d="M94 141C76 145 63 162 58 191 54 218 52 240 48 264L37 318C65 332 94 339 120 339s55-7 83-21l-11-54c-4-24-6-46-10-73-5-29-18-46-36-50-13 9-39 9-52 0Z"/>
+              <path d="M82 148C67 156 60 177 56 203 52 234 47 271 42 298 39 312 46 322 57 322 68 321 73 310 72 299 76 267 83 220 95 181Z"/>
+              <path d="M152 145C170 154 180 176 185 205 191 237 196 271 201 299 204 312 198 322 187 322 176 322 171 310 171 298 167 267 160 222 147 181Z"/>
+              <circle cx="57" cy="306" r="9.5"/>
+              <circle cx="188" cy="306" r="9.5"/>
+              <path d="M72 336q19 8 37 3l-1 15q-18 6-37 1Z"/>
+              <path d="M131 339q18 5 37-3l1 19q-19 5-37-1Z"/>
+              <path d="M92 156q28 18 56 0" fill="none" stroke-width="1.2" stroke-opacity="0.32"/>
+              <path d="M120 169v171" fill="none" stroke-width="1" stroke-opacity="0.2"/>
+              <path d="M73 245c16 7 78 7 94 0" fill="none" stroke-width="1.2" stroke-opacity="0.28"/>
+              <path d="M78 180C67 222 61 280 58 327M164 180c12 42 18 100 22 147" fill="none" stroke-width="1" stroke-opacity="0.2"/>
+            </g>
+            <path d="M196 171c7 19 9 71 10 119l6 54" fill="none" stroke="#bd9d67" stroke-opacity="0.7" stroke-width="3.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="person child" id="personChild" aria-hidden="true">
+          <svg viewBox="0 0 180 270" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="gradChild" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#c6b78e" stop-opacity="0.96"/>
+                <stop offset="0.52" stop-color="#7c8c6a" stop-opacity="0.97"/>
+                <stop offset="1" stop-color="#263e32" stop-opacity="0.99"/>
+              </linearGradient>
+            </defs>
+            <g fill="#3d5144" stroke="#e6cf9d" stroke-opacity="0.4" stroke-width="1.35" stroke-linejoin="round">
+              <circle cx="43" cy="55" r="12"/>
+              <circle cx="137" cy="55" r="12"/>
+              <path d="M90 24c27 0 43 20 43 47 0 27-17 43-43 44-26-1-43-17-43-44 0-27 16-47 43-47Z"/>
+            </g>
+            <g fill="url(#gradChild)" stroke="#e6cf9d" stroke-opacity="0.4" stroke-width="1.35" stroke-linejoin="round">
+              <path d="M80 108l-2 29q12 7 24 0l-2-29Z"/>
+              <path d="M72 130c-15 8-23 32-24 65l-3 35q45 14 90 0l-3-35c-1-33-9-57-24-65q-18 12-36 0Z"/>
+              <path d="M71 135c-15 10-24 29-27 56-4 25-5 44-7 66-1 11 5 18 15 18 10 0 15-8 15-18 1-20 4-39 9-61 4-19 9-38 17-52Z"/>
+              <path d="M109 134c16 11 25 30 28 57 4 25 5 44 7 66 1 11-5 18-15 18-10 0-15-8-15-18-1-20-4-39-9-61-4-19-9-38-18-53Z"/>
+              <circle cx="61" cy="264" r="8.5"/>
+              <circle cx="122" cy="264" r="8.5"/>
+              <path d="M72 224l-1 24q8 7 16 2l1-25Z"/>
+              <path d="M92 225l1 25q8 5 16-2l-1-24Z"/>
+              <path d="M63 250q0 11 16 11 9-1 9-9l-1-6Z"/>
+              <path d="M92 251l1 6q1 8 10 9 15 0 16-11Z"/>
+              <path d="M90 142v88" fill="none" stroke-width="1" stroke-opacity="0.24"/>
+            </g>
+            <g fill="none" stroke="#b15b45" stroke-width="2.6" stroke-linecap="round" opacity="0.76">
+              <path d="M37 65q-8 5-3 13"/>
+              <path d="M143 65q8 5 3 13"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div id="note" class="note" aria-live="polite" aria-atomic="true">
+        <span id="noteLabel" class="note-label"></span>
+        <p id="noteText" class="note-text"></p>
+      </div>
+    </main>
+  </div>
+
+  <section id="intro" class="veil intro is-open" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <div class="veil-inner intro-inner">
+      <p class="intro-kicker">缘起 · 人 v1</p>
+      <h2 id="introTitle" class="intro-title">观人<span class="intro-sub">天地之子</span></h2>
+
+      <svg class="intro-chain" viewBox="0 0 320 208" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="introRoot" cx="50%" cy="45%" r="60%">
+            <stop offset="0" stop-color="#fff3d0"/>
+            <stop offset="0.55" stop-color="#d5b171"/>
+            <stop offset="1" stop-color="#705326"/>
+          </radialGradient>
+        </defs>
+        <g fill="none" stroke-linecap="round">
+          <path d="M160 54C128 78 95 102 70 187" stroke="rgba(214,178,109,0.5)" stroke-width="1.5"/>
+          <path d="M160 54C192 78 225 102 250 187" stroke="rgba(148,193,172,0.48)" stroke-width="1.5"/>
+          <path d="M160 54C128 78 95 102 70 187" stroke="rgba(242,211,151,0.23)" stroke-width="7"/>
+          <path d="M160 54C192 78 225 102 250 187" stroke="rgba(172,216,194,0.18)" stroke-width="7"/>
+        </g>
+        <g fill="#e7d4ad">
+          <circle cx="126" cy="81" r="4.5"/><circle cx="99" cy="112" r="4.5"/><circle cx="85" cy="142" r="4.5"/><circle cx="77" cy="171" r="4.5"/>
+          <circle cx="194" cy="81" r="4.5" fill="#b6d2bf"/><circle cx="221" cy="112" r="4.5" fill="#b6d2bf"/><circle cx="235" cy="142" r="4.5" fill="#b6d2bf"/><circle cx="243" cy="171" r="4.5" fill="#b6d2bf"/>
+        </g>
+        <circle cx="160" cy="30" r="24" fill="url(#introRoot)"/>
+        <circle cx="160" cy="30" r="30" fill="none" stroke="rgba(230,204,154,0.3)" stroke-width="1"/>
+        <g fill="rgba(235,216,182,0.75)">
+          <rect x="62" y="190" width="16" height="17" rx="5"/>
+          <rect x="242" y="190" width="16" height="17" rx="5"/>
+        </g>
+      </svg>
+
+      <blockquote class="intro-quote">
+        乾，天也，故称乎父；<br>
+        坤，地也，故称乎母。
+        <span class="intro-source">《周易 · 说卦》</span>
+      </blockquote>
+
+      <p class="intro-question">人，从哪里来？</p>
+      <p class="intro-lead">一个已老，一个还小。往上追——<br>父母，父母的父母；五谷、水土、风雨、日月。追到最后，是同一个天地。</p>
+      <p class="intro-cycle">天地 <i>→</i> 日月 <i>→</i> 风雨 <i>→</i> 水土 <i>→</i> 五谷 <i>→</i> 父母 <i>→</i> 人</p>
+
+      <button id="startBtn" class="enter-btn" type="button">入观</button>
+      <p class="intro-foot">一老一小，都是天地的儿子<br>点链上的字，可看它的来处 · 可开声音</p>
+    </div>
+  </section>
+
+  <noscript>
+    <p class="noscript">请允许 JavaScript，看一看人从何处来。</p>
+  </noscript>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
