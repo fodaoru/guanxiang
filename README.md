@@ -1,8 +1,8 @@
-# 缘起 · 九则互动小品
+# 缘起 · 十则互动小品
 
-九件可以「照见」的小品：把目光停下来，看一粒米、一张桌子如何由因缘暂时聚成；再换任一物做中心，看整个天地向它聚拢；也看天地怎样长成一棵树；看一物怎样从虚处聚起、聚而散、散又成物；也看一颗被太阳照亮的地球，表面一隅万物如何生灭相化；看一老一小两个人，怎样各自从同一个天地里来；最后看一颗墨色地球的弧面，光、水、风、土聚散，万物一时生起，又随缘散回。
+十件可以「照见」的小品：把目光停下来，看一粒米、一张桌子如何由因缘暂时聚成；再换任一物做中心，看整个天地向它聚拢；也看天地怎样长成一棵树；看一物怎样从虚处聚起、聚而散、散又成物；也看一颗被太阳照亮的地球，表面一隅万物如何生灭相化；看一老一小两个人，怎样各自从同一个天地里来；看一颗墨色地球的弧面，光、水、风、土聚散，万物一时生起，又随缘散回；最后看一颗烧透的墨色水珠像一锅正开的水，万物鼓起像泡，泡破又落回天地。
 
-> **线上地址**：<https://fodaoru.github.io/guanxiang/>　·　**天地 v1**：<https://fodaoru.github.io/guanxiang/tiandi-v1/>　·　**天地 v2**：<https://fodaoru.github.io/guanxiang/tiandi-v2/>　·　**天地 v3**：<https://fodaoru.github.io/guanxiang/tiandi-v3/>　·　**天地 v4**：<https://fodaoru.github.io/guanxiang/tiandi-v4/>　·　**天地 v5**：<https://fodaoru.github.io/guanxiang/tiandi-v5/>　·　**人 v1**：<https://fodaoru.github.io/guanxiang/human-v1/>
+> **线上地址**：<https://fodaoru.github.io/guanxiang/>　·　**天地 v1**：<https://fodaoru.github.io/guanxiang/tiandi-v1/>　·　**天地 v2**：<https://fodaoru.github.io/guanxiang/tiandi-v2/>　·　**天地 v3**：<https://fodaoru.github.io/guanxiang/tiandi-v3/>　·　**天地 v4**：<https://fodaoru.github.io/guanxiang/tiandi-v4/>　·　**天地 v5**：<https://fodaoru.github.io/guanxiang/tiandi-v5/>　·　**天地 v6**：<https://fodaoru.github.io/guanxiang/tiandi-v6/>　·　**人 v1**：<https://fodaoru.github.io/guanxiang/human-v1/>
 
 | 版本 | 观什么 | 怎么做的 | 入口 |
 | --- | --- | --- | --- |
@@ -15,6 +15,7 @@
 | **缘起 · 天地 v4 · 生生** | 一颗写实地球在宇宙中，球外有太阳；地表一隅的水、气、云、雨、木、花、果、土，一轮一轮相化。48 秒六候，循环无尽 | 原生 WebGL 地球（NASA 纹理、昼夜、云、灯火、海面反光）＋ Canvas 2D 地表一隅；入观后自动，可「换一候」；无第三方库 | [`tiandi-v4/index.html`](tiandi-v4/index.html) · [`tiandi-v4/README.md`](tiandi-v4/README.md) · [`贴图来源`](tiandi-v4/assets/CREDITS.md) |
 | **缘起 · 人 v1 · 天地之子** | 一老一小两个人，两条同样的缘起链：天地 → 日月 → 风雨 → 水土 → 五谷 → 父母 → 人。往上追，两个人来自同一个天地 | 原生 HTML / CSS / JS + Canvas 2D 星空、SVG 剪影与节点；点链上的字看它的来处，点「溯源」逐节往回走；自动进入「溯源」，无第三方依赖 | [`human-v1/index.html`](human-v1/index.html) · [`human-v1/README.md`](human-v1/README.md) |
 | **缘起 · 天地 v5 · 群生** | 一颗墨色地球，镜头落在它的弧面。光、水、风、土在地表游走：何处缘聚，便生一物——苔、草、花、树、菌、鱼、蝶、鸟、鹿，或很小的人；缘散，又拆回尘、水、气，成为别处的缘 | 原生 Canvas 2D：星、地球弧面、天气、十种物象与消散的尘都实时绘制；点一物停一息、看它此刻的缘；无第三方库 | [`tiandi-v5/index.html`](tiandi-v5/index.html) · [`tiandi-v5/README.md`](tiandi-v5/README.md) |
+| **缘起 · 天地 v6 · 沸** | 一颗烧透的墨色水珠像一锅正开的水。整颗球都是液面：大小泡此起彼伏，树、花、鱼、鸟、鹿、人和很小的苔草在泡里鼓起；泡到极处破裂，水珠落回球面，蒸汽升上去，落点又砸出涟漪和新泡 | 原生 Canvas 2D：整颗地球、泡膜、形影、蒸汽与水珠、涟漪和热光全是实时的；点水面或按「鼓一息」把锅再搅开；无第三方库 | [`tiandi-v6/index.html`](tiandi-v6/index.html) · [`tiandi-v6/README.md`](tiandi-v6/README.md) |
 
 ## 打开方式
 
@@ -28,14 +29,15 @@
   - 天地 v3：<http://127.0.0.1:4173/tiandi-v3/>
   - 天地 v4：<http://127.0.0.1:4173/tiandi-v4/>
   - 天地 v5：<http://127.0.0.1:4173/tiandi-v5/>
+  - 天地 v6：<http://127.0.0.1:4173/tiandi-v6/>
   - 人 v1：<http://127.0.0.1:4173/human-v1/>
-- 九个版本也都可以直接双击各自的 `index.html` 打开（无构建、无需联网）。天地 v4 直接 `file://` 打开会退回静止的地球；要转动写实的地球，请用上面的本地 HTTP 地址或线上地址。人 v1 与天地 v5 不取外物，`file://` 可以直接看。
+- 十个版本也都可以直接双击各自的 `index.html` 打开（无构建、无需联网）。天地 v4 直接 `file://` 打开会退回静止的地球；要转动写实的地球，请用上面的本地 HTTP 地址或线上地址。人 v1、天地 v5 与天地 v6 不取外物，`file://` 可以直接看。
 
 ## 目录
 
 ```
 .
-├── index.html            # 九个版本的总入口
+├── index.html            # 十个版本的总入口
 ├── README.md             # 你正在看的这一页
 ├── rice-v1/              # 缘起 · 米粒 v1
 │   ├── index.html  style.css  app.js  art.js  data.js
@@ -82,14 +84,19 @@
 │   ├── js/               # data.js · app.js
 │   ├── README.md
 │   └── screenshots/
-└── tiandi-v5/            # 缘起 · 天地 v5 · 群生
+├── tiandi-v5/            # 缘起 · 天地 v5 · 群生
+│   ├── index.html  style.css
+│   ├── js/               # data.js · scene.js · app.js
+│   ├── README.md
+│   └── screenshots/
+└── tiandi-v6/            # 缘起 · 天地 v6 · 沸
     ├── index.html  style.css
     ├── js/               # data.js · scene.js · app.js
     ├── README.md
     └── screenshots/
 ```
 
-## 九种看法
+## 十种看法
 
 - **米粒 v1** 轻、纯 DOM/SVG、没有任何第三方依赖。
 - **一桌（再绘）**（`table-v1/`）先只是一组线。木、水、土、光、工、时聚拢，线才长成木，木才成桌；缘散，又拆回线与尘。越像实物的木纹、榫卯和光影，越能看出它没有自性。无有人、无有茶，约 58 秒循环，只用一个 Canvas。旧「桌 v1」已由它替换。
@@ -100,5 +107,6 @@
 - **天地 v4** 把天地说成一颗真正有重量的大球：地球有真实的陆海、云、冰、夜里的灯火；太阳在球外，光从右上方照来，球的一半明亮、一半沉入夜。地球旁的一面小圆镜是「地表一隅」：水被日光蒸成汽，汽聚成云，云落为雨，雨润土芽生，芽成木，木开花果，果落叶枯又化为土。六候各 8 秒，共 48 秒，循环无尽；顶栏可「换一候」。这一版尽量写实——地球是 WebGL 球面与 NASA 公开影像，一隅是 Canvas 2D 的工笔小景。见 [`tiandi-v4/README.md`](tiandi-v4/README.md)。
 - **人 v1** 只画一老一小两个人。两个人都站在同一片土地，背后各有一条缘起链，从同一个「天地」出发，经过日月、风雨、水土、五谷、父母，落到各自身上。点链上的字，看它从哪里来；点「溯源」，光便从父母一节一节往回走到天地。两条链上的字一样，颜色不同：这是两个人，也是一样的来处。入观后链会先自动「溯源」一次。见 [`human-v1/README.md`](human-v1/README.md)。
 - **天地 v5** 把 v4 的「地球 + 圆镜」拆了。镜头落到一颗墨色地球的弧面上，整个画面就是地表；没有写实贴图，也没有把生命圈起来的小窗。光、水、风、土四股天气游走，苔、草、花、树、菌、鱼、蝶、鸟、鹿和小小的人，在各自缘聚时生出，缘散时拆回尘、烟、种子，又成为别处的缘。点一物会停住一息，可看它此刻的缘；点「看一物」也能用键盘一件件看。见 [`tiandi-v5/README.md`](tiandi-v5/README.md)。
+- **天地 v6** 换成了另一种体感：不是一块地，而是一锅正开的水。地球是一颗烧透的墨色水珠，每个泡里鼓起一个形——苔、草、花、树、菌、鱼、蝶、鸟、鹿或很小的人；泡到极处就破，水珠被抛起又落回去，蒸汽升上天，落点又成涟漪和新泡。没有固定的六候或排位，整颗球同时有几十个泡在鼓起、破开。点水面或按「鼓一息」可以把这一锅再搅开。见 [`tiandi-v6/README.md`](tiandi-v6/README.md)。
 
-九件作品共享同一件事：**换一个问法，看进一件寻常之物里。**
+十件作品共享同一件事：**换一个问法，看进一件寻常之物里。**

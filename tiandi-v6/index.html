@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070404">
+  <meta name="color-scheme" content="dark">
+  <title>观天地 · 缘起 · 天地 v6 · 沸</title>
+  <meta name="description" content="万物并作，吾以观复。天地是一锅正开的水，地球是一颗烧透的墨色水珠；万物鼓起像泡，泡破，水珠落回，汽升上天。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0908'/%3E%3Ccircle cx='50' cy='54' r='31' fill='%23172925' stroke='%23dcb170' stroke-width='2'/%3E%3Ccircle cx='41' cy='42' r='6' fill='none' stroke='%23f1e3c1' stroke-width='2'/%3E%3Ccircle cx='61' cy='59' r='4' fill='none' stroke='%23f1e3c1' stroke-width='2'/%3E%3Cpath d='M50 26c-4-8-1-15 3-21M58 29c3-7 8-11 14-12' fill='none' stroke='%23d89360' stroke-width='2' stroke-linecap='round' opacity='.8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="app" data-mode="wide">
+    <header class="topbar">
+      <div class="brand" aria-label="观天地">
+        <span class="brand-name">观天地</span>
+        <span class="brand-seal" aria-hidden="true">沸</span>
+        <span class="brand-ver">v6</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="stirBtn" class="text-btn" type="button" disabled>鼓一息</button>
+        <button id="pauseBtn" class="text-btn" type="button" disabled>停</button>
+        <button id="soundBtn" class="text-btn" type="button" aria-pressed="true">声 · 开</button>
+      </div>
+    </header>
+
+    <main id="stage" class="stage">
+      <h1 class="sr-only">观天地 · 缘起 · 天地 v6 · 沸</h1>
+      <p class="sr-only">一颗墨色的地球正在沸腾。它是一颗烧透的水珠，表面不断鼓起大大小小的泡。泡里映出树、花、鱼、鸟、鹿、蝶、菌、草、苔和很小的人；泡鼓到极处就破，水珠落回地球，蒸汽升向空中。落下的水珠砸出涟漪，又激起新的泡。万物并作，各复归其根。</p>
+
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <div class="grain" aria-hidden="true"></div>
+
+      <p class="epigraph">
+        <span class="epigraph-text">万物并作，吾以观复。</span>
+        <span class="epigraph-source">《道德经 · 第十六章》</span>
+      </p>
+
+      <div id="note" class="note" aria-live="polite" aria-atomic="true">
+        <span id="noteLabel" class="note-label"></span>
+        <p id="noteText" class="note-text"></p>
+      </div>
+
+      <p id="reduceNote" class="sr-only" hidden></p>
+    </main>
+  </div>
+
+  <section id="intro" class="veil intro is-open" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <div class="veil-inner intro-layout">
+      <div class="intro-copy">
+        <p class="intro-kicker">缘起 · 天地 v6</p>
+        <h2 id="introTitle" class="intro-title">天地<span class="intro-sub">沸</span></h2>
+        <blockquote class="intro-quote">
+          万物并作，吾以观复。
+          <span class="intro-source">《道德经 · 第十六章》</span>
+        </blockquote>
+        <p class="intro-lead">天地是一锅正开的水。<br>地球是其中一颗烧透的墨色水珠——<br>万物从表面鼓起，像泡；泡破，水珠落回，汽升上天。</p>
+        <p class="intro-cycle">水 <i>⇄</i> 汽 <i>⇄</i> 泡 <i>⇄</i> 形 <i>⇄</i> 水</p>
+        <button id="startBtn" class="enter-btn" type="button">入观</button>
+        <p class="intro-foot">生是鼓起，灭是落回<br>一锅滚汤 · 可开声音</p>
+      </div>
+
+      <div class="intro-world" aria-hidden="true">
+        <svg class="intro-globe" viewBox="0 0 560 560" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="v6IntroBody" cx="36%" cy="27%" r="82%">
+              <stop offset="0" stop-color="#3a5e54"/>
+              <stop offset="0.32" stop-color="#1b342f"/>
+              <stop offset="0.7" stop-color="#0a1614"/>
+              <stop offset="1" stop-color="#040808"/>
+            </radialGradient>
+            <radialGradient id="v6IntroEmber" cx="50%" cy="74%" r="58%">
+              <stop offset="0" stop-color="#d37a48" stop-opacity="0.7"/>
+              <stop offset="0.42" stop-color="#9d492b" stop-opacity="0.32"/>
+              <stop offset="1" stop-color="#321713" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="v6IntroRim" cx="62%" cy="82%" r="75%">
+              <stop offset="0" stop-color="#f2d6a0" stop-opacity="0.92"/>
+              <stop offset="0.34" stop-color="#d38e57" stop-opacity="0.42"/>
+              <stop offset="1" stop-color="#6d7f6e" stop-opacity="0"/>
+            </radialGradient>
+            <clipPath id="v6IntroClip"><circle cx="280" cy="285" r="202"/></clipPath>
+            <radialGradient id="v6Bubble" cx="36%" cy="28%" r="75%">
+              <stop offset="0" stop-color="#f2f1df" stop-opacity="0.24"/>
+              <stop offset="0.62" stop-color="#b5d2c3" stop-opacity="0.07"/>
+              <stop offset="1" stop-color="#a8c9ba" stop-opacity="0.02"/>
+            </radialGradient>
+          </defs>
+
+          <circle cx="280" cy="285" r="232" fill="#b85b35" opacity="0.06"/>
+          <circle cx="280" cy="285" r="215" fill="#e0a16b" opacity="0.045"/>
+          <circle cx="280" cy="285" r="202" fill="url(#v6IntroBody)"/>
+
+          <g clip-path="url(#v6IntroClip)">
+            <ellipse cx="280" cy="410" rx="240" ry="125" fill="url(#v6IntroEmber)"/>
+            <path d="M80 305C140 268 190 280 235 312 284 347 318 356 357 330 397 304 427 255 478 228" fill="none" stroke="#b8d2c1" stroke-opacity="0.17" stroke-width="1.5"/>
+            <path d="M67 360C147 407 236 405 308 378 378 351 425 315 478 292" fill="none" stroke="#d9ad76" stroke-opacity="0.19" stroke-width="1.5"/>
+            <path d="M112 228C190 215 247 228 277 258 317 297 373 300 436 254" fill="none" stroke="#d9ad76" stroke-opacity="0.13" stroke-width="1.5"/>
+
+            <g class="intro-bubbles">
+              <g class="bubble b1">
+                <circle cx="213" cy="327" r="54" fill="url(#v6Bubble)" stroke="#e6ead8" stroke-opacity="0.56" stroke-width="1.6"/>
+                <path d="M188 302A42 42 0 0 1 228 284" fill="none" stroke="#f7f0db" stroke-opacity="0.62" stroke-width="2" stroke-linecap="round"/>
+                <path d="M213 349c-4-22-3-39 0-54M208 308l-16-12M216 318l17-13M209 327l-17-9M214 302l12-12" fill="none" stroke="#f1e8cf" stroke-opacity="0.64" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <g class="bubble b2">
+                <circle cx="349" cy="363" r="39" fill="url(#v6Bubble)" stroke="#e6ead8" stroke-opacity="0.5" stroke-width="1.5"/>
+                <path d="M331 343A31 31 0 0 1 365 334" fill="none" stroke="#f7f0db" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+                <path d="M348 393c-2-17 0-31 3-44M352 367c-9-7-15-5-18 0 8 5 15 4 18 0ZM352 364c7-8 13-6 16-1-7 5-13 5-16 1Z" fill="none" stroke="#f1e8cf" stroke-opacity="0.61" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <g class="bubble b3">
+                <circle cx="384" cy="252" r="23" fill="url(#v6Bubble)" stroke="#e6ead8" stroke-opacity="0.47" stroke-width="1.4"/>
+                <path d="M374 235A19 19 0 0 1 395 232" fill="none" stroke="#f7f0db" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M368 261c7-10 16-16 28-18" fill="none" stroke="#f1e8cf" stroke-opacity="0.58" stroke-width="1.7" stroke-linecap="round"/>
+              </g>
+              <g class="bubble b4">
+                <circle cx="250" cy="224" r="19" fill="url(#v6Bubble)" stroke="#e6ead8" stroke-opacity="0.5" stroke-width="1.3"/>
+                <path d="M242 210A16 16 0 0 1 260 207" fill="none" stroke="#f7f0db" stroke-opacity="0.6" stroke-width="1.6" stroke-linecap="round"/>
+              </g>
+              <g class="bubble b5">
+                <circle cx="150" cy="278" r="11" fill="url(#v6Bubble)" stroke="#e6ead8" stroke-opacity="0.45" stroke-width="1.2"/>
+                <circle cx="301" cy="249" r="8" fill="url(#v6Bubble)" stroke="#e6ead8" stroke-opacity="0.45" stroke-width="1.1"/>
+                <circle cx="407" cy="325" r="13" fill="url(#v6Bubble)" stroke="#e6ead8" stroke-opacity="0.42" stroke-width="1.2"/>
+                <circle cx="280" cy="422" r="9" fill="url(#v6Bubble)" stroke="#e6ead8" stroke-opacity="0.4" stroke-width="1.1"/>
+                <circle cx="180" cy="405" r="15" fill="url(#v6Bubble)" stroke="#e6ead8" stroke-opacity="0.4" stroke-width="1.2"/>
+              </g>
+            </g>
+          </g>
+
+          <circle cx="280" cy="285" r="202" fill="none" stroke="url(#v6IntroRim)" stroke-width="2.3"/>
+          <circle cx="280" cy="285" r="206" fill="none" stroke="#e3b47a" stroke-opacity="0.11" stroke-width="16"/>
+          <circle cx="280" cy="285" r="222" fill="none" stroke="#d4a472" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="1 10" stroke-linecap="round"/>
+
+          <g fill="none" stroke-linecap="round">
+            <path d="M212 71c8-13 4-27-2-39" stroke="#e0aa73" stroke-opacity="0.45" stroke-width="1.3"/>
+            <path d="M230 65c13-13 23-18 37-17" stroke="#e6c08d" stroke-opacity="0.32" stroke-width="1.1"/>
+            <path d="M298 56c10-11 17-19 27-24" stroke="#e6c08d" stroke-opacity="0.28" stroke-width="1"/>
+            <path d="M330 78c9-10 13-19 14-30" stroke="#f3d5a4" stroke-opacity="0.32" stroke-width="1.1"/>
+          </g>
+        </svg>
+        <p class="intro-caption">一锅正开的水 · 一颗烧透的墨色水珠</p>
+      </div>
+    </div>
+  </section>
+
+  <noscript>
+    <p class="noscript">水正开着。请允许 JavaScript，再看它一眼。</p>
+  </noscript>
+
+  <script src="js/data.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
