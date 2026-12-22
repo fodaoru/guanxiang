@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080604">
+  <meta name="color-scheme" content="dark">
+  <title>观天地 · 缘起 · 天地 v7 · 生生</title>
+  <meta name="description" content="生生之谓易。一百二十度的圆弧是大地的全部：日在上，土在下。物从弧线上生出来，回到土里去；有时就在原处，散成另一物。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0806'/%3E%3Ccircle cx='70' cy='28' r='12' fill='%23e3b777'/%3E%3Cpath d='M8 75a48 48 0 0 1 84 0' fill='%23261912' stroke='%23d9b077' stroke-width='2'/%3E%3Cpath d='M45 76c0-13 4-22 9-30M50 66l-7-5M52 60l6-4' fill='none' stroke='%23d5dfc3' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="app" data-mode="wide">
+    <header class="topbar">
+      <div class="brand" aria-label="观天地">
+        <span class="brand-name">观天地</span>
+        <span class="brand-seal" aria-hidden="true">生</span>
+        <span class="brand-ver">v7</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="sproutBtn" class="text-btn" type="button" disabled>生一息</button>
+        <button id="pauseBtn" class="text-btn" type="button" disabled>停</button>
+        <button id="soundBtn" class="text-btn" type="button" aria-pressed="true">声 · 开</button>
+      </div>
+    </header>
+
+    <main id="stage" class="stage">
+      <h1 class="sr-only">观天地 · 缘起 · 天地 v7 · 生生</h1>
+      <p class="sr-only">一百二十度的圆弧就是大地的全部。日在上，土在下。物从弧线上长出来，根足都连着地面；散了，就收回到土里；有时同一处又散成另一物，从原来的地方再长出来。树、草、花、蕨、竹、菌、藤、莲、萤、蝶、鸟、鹤、鱼、蛙、蛇、龟、兔、鹿、狐和很小的人，都是这样一息息地生、住、散、化。没有固定的物位，也没有规定的去向。</p>
+
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <div class="grain" aria-hidden="true"></div>
+
+      <p class="epigraph">
+        <span class="epigraph-text">生生之谓易。</span>
+        <span class="epigraph-source">《周易 · 系辞上》</span>
+      </p>
+
+      <div id="note" class="note" aria-live="polite" aria-atomic="true">
+        <span id="noteLabel" class="note-label"></span>
+        <p id="noteText" class="note-text"></p>
+      </div>
+
+      <p id="reduceNote" class="sr-only" hidden></p>
+    </main>
+  </div>
+
+  <section id="intro" class="veil intro is-open" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <div class="veil-inner intro-layout">
+      <div class="intro-copy">
+        <p class="intro-kicker">缘起 · 天地 v7</p>
+        <h2 id="introTitle" class="intro-title">天地<span class="intro-sub">生生</span></h2>
+        <blockquote class="intro-quote">
+          生生之谓易。
+          <span class="intro-source">《周易 · 系辞上》</span>
+        </blockquote>
+        <p class="intro-lead">只取大地的三分之一个圆。<br>日在上，土在下。<br>物从弧线上生起，散回土里；<br>有时，就在原处，收成另一物。</p>
+        <p class="intro-cycle">生 <i>→</i> 住 <i>→</i> 散 <i>→</i> 化 <i>→</i> 生</p>
+        <button id="startBtn" class="enter-btn" type="button">入观</button>
+        <p class="intro-foot">没有固定的物位 · 没有规定的去向<br>一息息生灭 · 可开声音</p>
+      </div>
+
+      <div class="intro-world" aria-hidden="true">
+        <div class="intro-earth-wrap">
+        <svg class="intro-globe intro-earth" viewBox="0 0 620 560" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="v7Halo" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#f4c98c" stop-opacity="0.28"/>
+              <stop offset="0.3" stop-color="#da9c65" stop-opacity="0.14"/>
+              <stop offset="0.66" stop-color="#845033" stop-opacity="0.045"/>
+              <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="v7Sun" cx="37%" cy="33%" r="72%">
+              <stop offset="0" stop-color="#fff5d8"/>
+              <stop offset="0.36" stop-color="#f4dca9"/>
+              <stop offset="0.72" stop-color="#dfb06e"/>
+              <stop offset="1" stop-color="#a56d3c"/>
+            </radialGradient>
+            <linearGradient id="v7Earth" x1="0" y1="292" x2="0" y2="560" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#332016"/>
+              <stop offset="0.28" stop-color="#21140f"/>
+              <stop offset="0.64" stop-color="#110b08"/>
+              <stop offset="0.82" stop-color="#070504" stop-opacity="0.9"/>
+              <stop offset="1" stop-color="#070504" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="v7Horizon" x1="0" y1="0" x2="620" y2="0" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#d7b174" stop-opacity="0.12"/>
+              <stop offset="0.42" stop-color="#e4bc83" stop-opacity="0.46"/>
+              <stop offset="0.78" stop-color="#f1cc96" stop-opacity="0.8"/>
+              <stop offset="1" stop-color="#dca56e" stop-opacity="0.28"/>
+            </linearGradient>
+          </defs>
+
+          <circle cx="470" cy="137" r="150" fill="url(#v7Halo)"/>
+          <g fill="none" stroke="#edc38e" stroke-linecap="round">
+            <g class="intro-rays" stroke-opacity="0.24" stroke-width="1.2">
+              <path d="M470 77V50"/><path d="M493 82l17-20"/><path d="M511 100l25-10"/>
+              <path d="M518 123h28"/><path d="M511 146l26 13"/><path d="M493 165l16 21"/>
+              <path d="M470 173v28"/><path d="M446 165l-16 20"/><path d="M429 146l-26 12"/>
+              <path d="M421 123h-28"/><path d="M429 100l-24-12"/><path d="M446 82l-17-20"/>
+            </g>
+            <circle cx="470" cy="137" r="50" stroke-opacity="0.18"/>
+            <circle cx="470" cy="137" r="68" stroke-opacity="0.08"/>
+          </g>
+          <circle cx="470" cy="137" r="42" fill="url(#v7Sun)"/>
+          <circle cx="470" cy="137" r="41.5" fill="none" stroke="#fff0cc" stroke-opacity="0.42"/>
+
+          <!-- 一小部分尘土与星点 -->
+          <g fill="#e2c89b">
+            <circle cx="120" cy="82" r="1" opacity="0.34"/>
+            <circle cx="210" cy="150" r="0.8" opacity="0.25"/>
+            <circle cx="332" cy="64" r="1" opacity="0.3"/>
+            <circle cx="554" cy="230" r="0.9" opacity="0.22"/>
+            <circle cx="82" cy="214" r="0.8" opacity="0.18"/>
+            <circle cx="300" cy="190" r="0.7" opacity="0.2"/>
+          </g>
+
+          <!-- 120° 的大地：圆（310,640），半径 348。开场只露弧线，让这轮日与地面更轻。 -->
+          <path d="M8.6 466 A348 348 0 0 1 611.4 466" fill="none" stroke="url(#v7Horizon)" stroke-width="1.7"/>
+          <path d="M8.6 466 A348 348 0 0 1 611.4 466" fill="none" stroke="#e8b277" stroke-opacity="0.08" stroke-width="16"/>
+
+          <!-- 弧线上的物：根足都接着土 -->
+          <g class="intro-forms" stroke-linecap="round" stroke-linejoin="round">
+            <g transform="translate(169 322) rotate(-24)" fill="#d3dfc0" stroke="#f0f7df" stroke-width="1.3">
+              <path d="M-6 0Q-4-18-3-39L3-39Q4-18 6 0Z" fill="#d1ddbd" stroke="none"/>
+              <path d="M0-35Q-8-51-17-61M1-41Q9-51 18-57M0-47L0-60" fill="none" stroke="#dfe9cc" stroke-opacity="0.7" stroke-width="1.6"/>
+              <g stroke="none">
+                <circle cx="-19" cy="-76" r="19"/><circle cx="19" cy="-80" r="20"/>
+                <circle cx="0" cy="-96" r="20"/><circle cx="-1" cy="-63" r="17"/>
+              </g>
+            </g>
+
+            <g transform="translate(262 296) rotate(-8)" fill="#d3dfc0" stroke="#eff6dd" stroke-width="1.2">
+              <path d="M0 0Q-4-16 0-29" fill="none" stroke-width="1.8"/>
+              <path d="M-1-11Q-13-17-15-7Q-5-5-1-11ZM1-19Q12-24 14-14Q5-11 1-19Z" stroke="none"/>
+              <g fill="#d3dfc0" stroke="none">
+                <ellipse cx="0" cy="-38" rx="4" ry="8" transform="rotate(-36 0 -38)"/>
+                <ellipse cx="0" cy="-38" rx="4" ry="8" transform="rotate(24 0 -38)"/>
+                <ellipse cx="0" cy="-38" rx="4" ry="8" transform="rotate(84 0 -38)"/>
+                <ellipse cx="0" cy="-38" rx="4" ry="8" transform="rotate(144 0 -38)"/>
+                <ellipse cx="0" cy="-38" rx="4" ry="8" transform="rotate(204 0 -38)"/>
+                <ellipse cx="0" cy="-38" rx="4" ry="8" transform="rotate(264 0 -38)"/>
+              </g>
+              <circle cx="0" cy="-38" r="3" fill="#18120c" stroke="none"/>
+            </g>
+
+            <g transform="translate(358 296) rotate(8)" fill="#efd9ba" stroke="#fff2d8" stroke-width="1.1">
+              <path d="M-10-18L-11 0M-3-18L-4 0M7-17L8 0M13-18L15 0" fill="none" stroke-width="1.7"/>
+              <ellipse cx="1" cy="-24" rx="13" ry="8" fill="#efd9ba" stroke="none"/>
+              <path d="M-8-26Q-18-36-17-47L-12-50Q-5-39 0-30Z" fill="#efd9ba" stroke="none"/>
+              <ellipse cx="-18" cy="-49" rx="6" ry="4" stroke="none"/>
+              <path d="M-20-52Q-21-61-27-65M-23-58L-31-59M-18-53Q-15-62-10-65M-17-58L-9-60" fill="none" stroke-width="1.3"/>
+              <circle cx="-19" cy="-50" r="1" fill="#17110c" stroke="none"/>
+            </g>
+
+            <g transform="translate(457 325) rotate(25)" fill="#ead4b5" stroke="#fff1d6" stroke-width="1.1">
+              <path d="M-14 0L-13-9M8 0L9-9" fill="none" stroke-width="1.5"/>
+              <ellipse cx="0" cy="-19" rx="12" ry="7" fill="#ead4b5" stroke="none"/>
+              <path d="M-10-17L-27-12L-21-25Z" fill="#ead4b5" stroke="none"/>
+              <circle cx="10" cy="-27" r="5.6" fill="#ead4b5" stroke="none"/>
+              <path d="M14-29L28-26L14-24Z" fill="#ead4b5" stroke="none"/>
+            </g>
+
+            <g transform="translate(534 374) rotate(40)" fill="#d3dfc0" stroke="#f0f7df" stroke-width="1.2">
+              <path d="M-11 0Q-12-20-20-34M-3 0Q-2-27 2-42M6 0Q7-18 19-31M14 0Q16-10 24-17" fill="none" stroke-width="1.8"/>
+            </g>
+
+            <g transform="translate(77 381) rotate(-42)" fill="#f0ddc1" stroke="#fff2d9" stroke-width="1.2">
+              <circle cx="0" cy="-40" r="4.5" fill="#f0ddc1" stroke="none"/>
+              <path d="M-3-35Q-9-25-8-11L8-11Q8-24 3-35Z" fill="#f0ddc1" stroke="none"/>
+              <path d="M3-30L11-19M-3-30L-11-20" fill="none" stroke-width="1.5"/>
+              <path d="M13-39Q15-20 16 1" fill="none" stroke-width="1.3"/>
+            </g>
+          </g>
+
+          <g class="intro-motes" fill="#f1c584">
+            <circle class="mote m1" cx="221" cy="272" r="1.7" opacity="0.7"/>
+            <circle class="mote m2" cx="301" cy="251" r="1.4" opacity="0.52"/>
+            <circle class="mote m3" cx="415" cy="278" r="1.5" opacity="0.62"/>
+            <circle class="mote m4" cx="486" cy="301" r="1.2" opacity="0.4"/>
+            <circle class="mote m5" cx="369" cy="264" r="1.1" opacity="0.4"/>
+          </g>
+        </svg>
+        </div>
+        <p class="intro-caption">一百二十度的地 · 一轮日 · 一息息物</p>
+      </div>
+    </div>
+  </section>
+
+  <noscript>
+    <p class="noscript">大地正生着。请允许 JavaScript，再看它一眼。</p>
+  </noscript>
+
+  <script src="js/data.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
